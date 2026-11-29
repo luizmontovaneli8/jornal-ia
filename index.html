@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gazeta da IA">
+<meta name="theme-color" content="#f6f8ff">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Gazeta da IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel claro e calmo, leitura rápida pela manhã
+   IDEA: um feed de notícias de app, cartões limpos sobre fundo claro
+   PICTURE: o card de destaque do dia, grande, no topo
+   COLOUR and TYPE: branco e azul bem claro, tinta escura, cobalto como cor principal; Space Grotesk nos títulos, Inter no texto
+   LAYOUT: topo simples, filtros em pílulas, destaque, três destaques por editoria, lista de cartões */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8ff,#0b0e18);--card:light-dark(#ffffff,#141927);--ink:light-dark(#141824,#e8ebf5);--soft:light-dark(#5b6275,#9aa2b8);--line:light-dark(#e3e7f3,#252c40);
+--ia:light-dark(#1240e0,#7d9bff);--saas:light-dark(#d9480f,#ff9a66);--vibe:light-dark(#0b7a75,#4fd1c5);--claude:light-dark(#6d28d9,#b69cff);
+--ia-bg:light-dark(#eef2ff,#18214a);--saas-bg:light-dark(#fff1e8,#3a2014);--vibe-bg:light-dark(#e6f6f5,#0f2f2d);--claude-bg:light-dark(#f3eeff,#26193f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 8px}
+.logo{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--ia);display:grid;place-items:center}
+.logo h1{font:700 22px/1.1 "Space Grotesk",Inter,sans-serif;margin:0}
+.logo p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.meta{font-size:14px;color:var(--soft);text-align:right}
+.meta b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+button,select{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+select{border-radius:12px;padding:0 12px}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ia);outline-offset:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;overflow:hidden}
+.hero .main{padding:clamp(22px,3.5vw,40px)}
+.hero h2{font:700 clamp(28px,4vw,44px)/1.1 "Space Grotesk",Inter,sans-serif;margin:10px 0 14px;text-wrap:balance}
+.hero .dek{font-size:17px;margin:0 0 18px;max-width:62ch}
+.hero aside{background:var(--ia-bg);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.hero aside h3{font:600 15px "Space Grotesk",Inter,sans-serif;margin:0;color:var(--ia)}
+.hero aside p{margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tbg);color:var(--tc)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc)}
+[data-s=IA]{--tc:var(--ia);--tbg:var(--ia-bg)}[data-s=SaaS]{--tc:var(--saas);--tbg:var(--saas-bg)}[data-s=Vibecoding]{--tc:var(--vibe);--tbg:var(--vibe-bg)}[data-s=Claude]{--tc:var(--claude);--tbg:var(--claude-bg)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ia);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.why{font-size:15px;color:var(--soft);margin:0}
+.why strong{color:var(--ink);font-weight:600}
+h3.sec{font:700 22px "Space Grotesk",Inter,sans-serif;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+h3.sec i{width:12px;height:12px;border-radius:4px;background:var(--tc)}
+h3.sec small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+article{padding:20px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--tc)}
+article h4{font:600 19px/1.3 "Space Grotesk",Inter,sans-serif;margin:0;text-wrap:balance}
+article p{margin:0}
+.src{margin-top:auto;padding-top:6px;font-size:14px}
+.src a{color:var(--tc);font-weight:600;text-underline-offset:3px}
+.chk{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px}
+.chk.ok{background:light-dark(#e7f6ec,#11301c);color:light-dark(#1b6b35,#7ee2a0)}
+.chk.one{background:light-dark(#fff6db,#3a3010);color:light-dark(#8a5a00,#ffd36b)}
+.pd{color:var(--soft)}
+.desc{margin-top:32px;padding:4px 18px}
+.desc summary{min-height:48px;display:flex;align-items:center;font:600 16px "Space Grotesk",Inter,sans-serif;cursor:pointer}
+.desc ul{margin:0 0 14px;padding-left:18px}.desc li{margin:0 0 10px;font-size:15px}.desc li span{color:var(--soft)}
+.empty{padding:60px 0;text-align:center;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--card);font-weight:600;font-size:14px;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+footer{margin-top:40px;font-size:13px;color:var(--soft);text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 14px calc(32px + env(safe-area-inset-bottom))}
+  header{padding:16px 0 4px;gap:8px}
+  .mark{width:34px;height:34px;border-radius:10px}
+  .logo h1{font-size:20px}
+  .logo p{font-size:12px}
+  .meta{width:100%;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+  .meta b{display:inline;font-size:14px}
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -14px;padding:10px 14px;gap:8px;border-bottom:1px solid var(--line)}
+  .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;scroll-snap-type:x proximity}
+  .pills::-webkit-scrollbar{display:none}
+  .pills button{flex:none;padding:0 16px}
+  .tools{width:100%;flex-wrap:nowrap}
+  .tools>*{flex:1;font-size:14px;padding:0 10px}
+  main{padding-top:14px}
+  .card{border-radius:16px}
+  .hero .main{padding:20px 18px}
+  .hero h2{font-size:clamp(24px,7vw,30px);margin:10px 0 10px}
+  .hero .dek{font-size:16px;margin-bottom:12px}
+  .go{width:100%;justify-content:center}
+  .hero aside{padding:18px}
+  h3.sec{font-size:19px;margin:28px 0 10px}
+  .grid{gap:12px}
+  article{padding:16px}
+  article h4{font-size:18px}
+  .src a{display:inline-flex;min-height:36px;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+      <div><h1>Gazeta da IA</h1><p>IA, SaaS, vibecoding e Claude — atualizado toda manhã</p></div>
+    </div>
+    <div class="meta"><b id="dia">Carregando…</b><span id="ed"></span></div>
+  </header>
+  <nav class="bar">
+    <div class="pills" role="group" aria-label="Assuntos">
+      <button data-f="Tudo" aria-pressed="true">Tudo</button>
+      <button data-f="IA" aria-pressed="false">IA</button>
+      <button data-f="SaaS" aria-pressed="false">SaaS</button>
+      <button data-f="Vibecoding" aria-pressed="false">Vibecoding</button>
+      <button data-f="Claude" aria-pressed="false">Claude</button>
+    </div>
+    <div class="tools">
+      <select id="arq" aria-label="Edições anteriores"></select>
+      <button id="copiar">Copiar em tópicos</button>
+      <button id="instalar" hidden>Instalar como app</button>
+    </div>
+  </nav>
+  <main id="main"><p class="empty">Buscando as notícias de hoje…</p></main>
+  <footer>Montado pelo Claude toda manhã. Cada notícia é conferida na fonte oficial ou em 2+ fontes independentes; o que não se confirma vai para a lista de descartadas.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//.test(u||'');
+const SEC=['Claude','IA','SaaS','Vibecoding'];
+const NOME={Claude:'Claude / Anthropic',IA:'Inteligência Artificial',SaaS:'SaaS e negócios',Vibecoding:'Vibecoding'};
+const secOf=s=>SEC.includes(s)?s:'IA';
+const main=document.getElementById('main');
+let eds=[],cur=0,f='Tudo';
+try{f=localStorage.getItem('gz-f')||'Tudo'}catch(e){}
+
+const fmt=d=>{const [y,m,dd]=String(d).split('-').map(Number);const s=new Date(y,m-1,dd).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+
+const chk=n=>n.selo?`<span class="chk ok">✓ ${esc(String(n.selo).charAt(0)+String(n.selo).slice(1).toLowerCase())}</span>`:n.checagem==='confirmada'?'<span class="chk ok">✓ Confirmada em 2 fontes</span>':n.checagem?'<span class="chk one">Fonte única — leia com atenção</span>':'';
+const links=n=>[[n.fonte,n.url],[n.fonte2,n.url2]].filter(([f,u])=>f||u).map(([f,u])=>okUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f||'Ver fonte')} ↗</a>`:esc(f)).join(' · ');
+const pub=n=>/^\d{4}-\d{2}-\d{2}$/.test(n.dataPublicacao||'')?`<span class="pd"> · publicado em ${esc(n.dataPublicacao.split('-').reverse().join('/'))}</span>`:'';
+const card=n=>{const s=secOf(n.secao);return `<article class="card" data-s="${s}">
+  <span class="tag" style="align-self:flex-start">${esc(s)}</span>
+  <h4>${esc(n.titulo)}</h4>
+  <p>${esc(n.resumo)}</p>
+  ${n.porQue?`<p class="why"><strong>Por que importa:</strong> ${esc(n.porQue)}</p>`:''}
+  ${chk(n)}
+  <div class="src">${links(n)}${pub(n)}</div>
+</article>`};
+
+function render(){
+  const e=eds[cur];
+  if(!e){main.innerHTML='<p class="empty">Nenhuma edição publicada ainda.</p>';return}
+  document.getElementById('dia').textContent=fmt(e.data);
+  document.getElementById('ed').textContent=(cur===0?'Edição de hoje':'Edição anterior')+(e.geradoEm?` · ${new Date(e.geradoEm).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'');
+  document.querySelectorAll('.pills button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+  const ns=e.noticias||[];
+  const pool=f==='Tudo'?ns:ns.filter(n=>secOf(n.secao)===f);
+  const lead=pool.find(n=>n.destaque)||pool[0];
+  const hero=lead?`<section class="card hero">
+    <div class="main" data-s="${secOf(lead.secao)}">
+      <span class="tag">${esc(secOf(lead.secao))} · Destaque</span>
+      <h2>${esc(f==='Tudo'&&e.manchete?e.manchete:lead.titulo)}</h2>
+      <p class="dek">${esc(lead.resumo)}</p>
+      <p style="margin:0 0 16px">${chk(lead)}</p>
+      ${okUrl(lead.url)?`<a class="go" href="${esc(lead.url)}" target="_blank" rel="noopener">Ler na fonte</a>`:''}
+    </div>
+    <aside><h3>Resumo do dia</h3><p>${esc(e.resumoDia)}</p>${lead.porQue?`<p class="why"><strong>Por que importa:</strong> ${esc(lead.porQue)}</p>`:''}</aside>
+  </section>`:'';
+  const show=f==='Tudo'?SEC:[f];
+  const lists=show.map(s=>{
+    const l=ns.filter(n=>secOf(n.secao)===s&&n!==lead);
+    if(!l.length)return '';
+    return `<h3 class="sec" data-s="${s}"><i></i>${NOME[s]} <small>${l.length} ${l.length===1?'notícia':'notícias'}</small></h3><div class="grid">${l.map(card).join('')}</div>`;
+  }).join('');
+  const desc=Array.isArray(e.descartadas)?e.descartadas:[];
+  const descHtml=desc.length?`<details class="card desc"><summary>Descartadas na checagem (${desc.length})</summary><ul>${desc.map(d=>`<li><strong>${esc(d.titulo)}</strong><br><span>${esc(d.motivo)}</span></li>`).join('')}</ul></details>`:'';
+  main.innerHTML=hero+(lists||'<p class="empty">Nada nesta editoria hoje.</p>')+descHtml;
+}
+
+function texto(){
+  const e=eds[cur];if(!e)return'';
+  let t=`GAZETA DA IA — ${fmt(e.data)}\n\n${e.resumoDia}\n`;
+  SEC.forEach(s=>{const l=(e.noticias||[]).filter(n=>secOf(n.secao)===s);if(!l.length)return;t+=`\n${s.toUpperCase()}\n`;l.forEach(n=>{t+=`• ${n.titulo}\n  ${n.resumo}\n  Fonte: ${n.fonte} ${n.url||''}\n`})});
+  return t;
+}
+const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+
+document.querySelectorAll('.pills button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;try{localStorage.setItem('gz-f',f)}catch(e){}render()}));
+const arq=document.getElementById('arq');
+arq.addEventListener('change',()=>{cur=Number(arq.value);render();window.scrollTo({top:0})});
+document.getElementById('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(texto());toast('Edição copiada')}catch(e){toast('Não deu para copiar aqui')}});
+
+fetch('edicoes.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  eds=(Array.isArray(d)?d:[]).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+  arq.innerHTML=eds.map((e,i)=>`<option value="${i}">${i===0?'Hoje · ':''}${esc(String(e.data).split('-').reverse().join('/'))}</option>`).join('');
+  render();
+}).catch(()=>{main.innerHTML='<p class="empty">Não consegui carregar as notícias. Recarregue a página.</p>'});
+
+const instBtn=document.getElementById('instalar');
+let deferred=null;
+window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();deferred=ev;instBtn.hidden=false});
+instBtn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;instBtn.hidden=true});
+window.addEventListener('appinstalled',()=>{instBtn.hidden=true;toast('App instalado')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
+(async()=>{try{
+  if(!window.claude?.use)return;
+  const d=await window.claude.use('desktop');
+  if(d?.install&&await d.install.state()==='available'){
+    const b=document.getElementById('instalar');b.hidden=false;
+    b.addEventListener('click',()=>d.install.request().catch(()=>toast('Instalação cancelada')));
+  }
+}catch(e){}})();
+}
+</script>
+</body>
+</html>

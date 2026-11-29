@@ -1,0 +1,17 @@
+{
+  "name": "Gazeta da IA",
+  "short_name": "Gazeta da IA",
+  "description": "Notícias checadas de IA, SaaS, vibecoding e Claude, atualizadas toda manhã.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8ff",
+  "theme_color": "#f6f8ff",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+{"data":"2026-11-29","geradoEm":"2026-11-29T08:50:00-03:00","manchete":"OpenAI contra-ataca a Apple na Justiça e acusa pressão sobre fornecedores","resumoDia":"Fim de semana fraco de notícias: só 2 passaram na checagem dentro da janela de 48h. Nenhuma notícia de SaaS se confirmou nesse período, e não houve anúncio oficial novo da Anthropic, e várias da semana ficaram de fora por estarem velhas ou sem confirmação (veja a lista no fim).",
+"noticias":[
+{"secao":"IA","destaque":true,"titulo":"OpenAI contra-ataca a Apple na Justiça e acusa pressão sobre fornecedores","resumo":"Em 27/11, a OpenAI apresentou contra-acusações num tribunal federal da Califórnia, dentro do processo que a Apple abriu contra ela em julho. A OpenAI diz que a Apple roubou segredos dela e pressionou fábricas que trabalham para as duas empresas a não ajudar nos aparelhos de IA da OpenAI.","porQue":"A briga pode atrasar o aparelho próprio da OpenAI e esfriar a parceria que leva o ChatGPT para o iPhone.","selo":"CONFIRMADA (2+ fontes)","fonte":"Yahoo Finance","url":"https://finance.yahoo.com/technology/ai/articles/openai-countersues-apple-over-trade-193855054.html","dataPublicacao":"2026-11-27","fonte2":"iThinkDiff","url2":"https://www.ithinkdiff.com/openai-countersues-apple-suppliers-device-plans/"},
+{"secao":"Vibecoding","destaque":true,"titulo":"Agente do Replit agora navega em sites sozinho","resumo":"Na atualização de 27/11, o agente do Replit passou a entrar em sites e interagir com eles durante uma tarefa, por exemplo para pesquisar produtos parecidos ou puxar dados da web. Também chegaram uma tela “Overview”, que reúne o que está pendente nos seus projetos, e o modelo Gemini 4 Carbon. No plano Core, o suporte técnico passa a ser feito por IA; atendimento direto com engenheiro fica só nos planos Pro e Enterprise.","porQue":"Dá para pedir ao agente que pesquise concorrentes ou colete dados de sites enquanto monta o app — mas quem está no Core perde o suporte humano.","selo":"CONFIRMADA (fonte oficial)","fonte":"Replit (changelog oficial)","url":"https://docs.replit.com/updates/2026/11/27/changelog","dataPublicacao":"2026-11-27"}
+],
+"descartadas":[
+{"titulo":"Google vai exigir MCP para agentes de IA no Workspace a partir de 01/02/2027","motivo":"Confirmada no blog oficial do Google, mas publicada em 24/11 — fora da janela de 48h."},
+{"titulo":"CrowdStrike compra a Zscaler por cerca de US$ 43,9 bilhões","motivo":"Anunciada em 23/11 — fora da janela de 48h."},
+{"titulo":"OpenAI corrige contagem de uso do GPT-6.2 (limite batia 40% mais rápido)","motivo":"Só apareceu em newsletters; nenhuma fonte oficial nem veículo da lista confirmou."},
+{"titulo":"OpenAI libera os agentes Dots para assinantes Plus","motivo":"Fonte única (site pequeno). A página oficial da OpenAI fala só em Pro e Business Premium."},
+{"titulo":"Claude Duet chega ao Brasil","motivo":"Não confirmado. As fontes encontradas falam em prévia só para Pro e Max nos EUA."},
+{"titulo":"Anthropic compra a Stainless por mais de US$ 300 milhões","motivo":"Notícia antiga: a compra foi anunciada em 18/05/2026 e reapareceu num agregador como se fosse nova."},
+{"titulo":"Automation Anywhere conclui a compra da boost.ai","motivo":"Só o acordo foi anunciado (07/10); a conclusão não foi confirmada em fonte oficial."},
+{"titulo":"SpaceX recebe aval para 1 milhão de satélites de IA","motivo":"Não confirmado: as fontes mostram que a FCC aceitou o pedido para análise, não que aprovou."},
+{"titulo":"Opção de privacidade sumiu das configurações do Claude","motivo":"Só relatos de usuários no Hacker News, sem confirmação da empresa nem de veículo."},
+{"titulo":"Venda da BILL, limite único ChatGPT/Codex e Mistral Vibe para desktop (da edição provisória)","motivo":"Confirmadas, mas publicadas entre 02/11 e 19/11 — fora da janela de 48h."}
+]}
+]
