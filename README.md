@@ -7,7 +7,7 @@ Jornal virtual diário (PWA) com notícias checadas de **Claude/Anthropic, IA, S
 - `manifest.webmanifest`, `sw.js`, ícones — o que faz o site virar app instalável e funcionar sem internet.
 - `vercel.json` — impede que o navegador guarde versões velhas das notícias.
 
-Hospedagem: Vercel, importando este repositório (site estático, sem configuração).
+Hospedagem: GitHub Pages (Settings > Pages > branch main, pasta raiz) ou Vercel. Os caminhos são relativos, então funciona nos dois.
 Atualização: uma tarefa agendada do Claude busca e checa as notícias às 5h43 (horário de Brasília) e faz commit do `edicoes.json`; a Vercel publica sozinha.
 
 Não altere o formato do `edicoes.json` sem ajustar a tarefa diária.
