@@ -59,9 +59,68 @@ nav.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;back
 .tab{background:none;border:0;color:var(--mut);font:500 14px Inter,sans-serif;min-height:44px;border-radius:12px;cursor:pointer}
 .tab[aria-current=page]{color:var(--bg);font-weight:600;background:var(--acc)}
 @media (min-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;transition:opacity .45s ease}
+.gate[hidden]{display:none}
+.gate.saindo{opacity:0;pointer-events:none}
+.g-in{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));min-height:0;height:100%}
+.g-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.g-st{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut)}
+.g-st i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(61,255,162,.18)}
+.g-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:20px 0;min-height:0}
+.bub{max-width:85%;padding:12px 15px;border-radius:20px;font-size:15px;line-height:1.45;animation:pop .28s ease both}
+.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start;color:var(--txt)}
+.me{background:var(--acc);color:var(--bg);font-weight:600;border-bottom-right-radius:6px;align-self:flex-end;letter-spacing:2px}
+.dots{display:flex;gap:5px;padding:16px 16px}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:blink 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+.g-form{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 18px}
+.g-form:focus-within{border-color:var(--acc)}
+.g-form input{flex:1;min-width:0;background:none;border:0;color:var(--txt);font:500 16px Inter,sans-serif;min-height:44px;outline:none}
+.g-form input::placeholder{color:var(--mut)}
+.g-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);display:grid;place-items:center;cursor:pointer}
+.g-form button:disabled,.g-form input:disabled{opacity:.45;cursor:default}
+.g-form button:focus-visible{outline:2px solid var(--txt);outline-offset:2px}
+.shake{animation:shake .4s}
+body.locked{overflow:hidden}body.locked .app{visibility:hidden}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.bub,.dots span,.shake{animation:none}.gate{transition:none}}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" hidden>
+<div class="g-in">
+<div class="g-top"><img class="brand" src="logo.svg" alt="radar.ia" width="113" height="36"><span class="g-st"><i></i>online</span></div>
+<div class="g-msgs" id="gmsgs" aria-live="polite"></div>
+<form class="g-form" id="gform" autocomplete="off">
+<label class="vh" for="gsenha">Senha de acesso</label>
+<input id="gsenha" type="password" placeholder="Digite a senha…" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>
+<button type="submit" id="genviar" aria-label="Enviar senha" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#07140F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</form>
+</div>
+</div>
+<script>
+{
+// Tela de boas-vindas com senha (não é segurança de verdade: a senha fica no código da página).
+const SENHA='magnata',CHAVE='radar-liberado';
+const gate=document.getElementById('gate'),msgs=document.getElementById('gmsgs'),form=document.getElementById('gform'),inp=document.getElementById('gsenha'),btn=document.getElementById('genviar');
+let liberado=false;try{liberado=localStorage.getItem(CHAVE)==='1'}catch(e){}
+const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const espera=ms=>new Promise(r=>setTimeout(r,calma?0:ms));
+function bolha(txt,quem){const b=document.createElement('div');b.className='bub '+quem;b.textContent=txt;msgs.append(b);msgs.scrollTop=msgs.scrollHeight;return b}
+async function fala(txt,ms=750){const d=document.createElement('div');d.className='bub bot dots';d.setAttribute('aria-label','digitando');d.innerHTML='<span></span><span></span><span></span>';msgs.append(d);msgs.scrollTop=msgs.scrollHeight;await espera(ms);d.remove();bolha(txt,'bot')}
+const travar=v=>{inp.disabled=v;btn.disabled=v};
+let erros=0;
+async function abrir(){travar(true);await fala('Senha certa! Abrindo as notícias de hoje…',600);try{localStorage.setItem(CHAVE,'1')}catch(e){}await espera(700);gate.classList.add('saindo');document.body.classList.remove('locked');await espera(460);gate.hidden=true}
+form.addEventListener('submit',async ev=>{ev.preventDefault();const v=inp.value.trim().toLowerCase();if(!v)return;bolha('•'.repeat(Math.min(inp.value.length,12)),'me');inp.value='';
+if(v===SENHA){abrir();return}
+erros++;travar(true);form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');
+await fala(erros<3?'Hmm, não é essa. Tenta de novo 😉':'Ainda não. Dica: pede a senha pro Luiz.',650);travar(false);inp.focus()});
+if(!liberado){document.body.classList.add('locked');gate.hidden=false;
+(async()=>{await espera(300);await fala('Olá! 👋 Bem-vindo ao Radar.ia.',700);await fala('Aqui você encontra as notícias de IA, SaaS, vibecoding e Claude, checadas todo dia às 5h43.',900);await fala('Pra conferir todas as notícias atualizadas, digite a senha de acesso.',800);travar(false);inp.focus({preventScroll:true})})()}
+}
+</script>
 <div class="app">
 <header>
 <div>
