@@ -114,14 +114,16 @@ $('#view').replaceChildren(aba==='hoje'?renderHoje():aba==='descartadas'?renderD
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{if(!edicao)return;aba=t.dataset.tab;aberta=null;render();scrollTo({top:0,behavior:'smooth'})}));
 // As notícias vêm do arquivo edicoes.json do GitHub (atualizado todo dia pela tarefa do Claude).
 // Se o GitHub não responder, usa a cópia edicoes.json que vai junto com o site.
-const FONTES=['https://raw.githubusercontent.com/luizmontovaneli8/jornal-ia/main/edicoes.json','edicoes.json'];
+// 1º: API do GitHub (atualiza em ~1 min) · 2º: arquivo público do GitHub · 3º: cópia que vai junto com o site
+const API='https://api.github.com/repos/luizmontovaneli8/jornal-ia/contents/edicoes.json?ref=main';
+const FONTES=[[API,{headers:{Accept:'application/vnd.github.raw+json'}}],['https://raw.githubusercontent.com/luizmontovaneli8/jornal-ia/main/edicoes.json',{}],['edicoes.json',{}]];
 const SELO={'CONFIRMADA (fonte oficial)':'fonte oficial','CONFIRMADA (2+ fontes)':'2+ fontes'};
 let edicoes=[],atual=0;
 const nicho=x=>String(x||'').toLowerCase();
 function adaptar(e){return{data:e.data,manchete:e.manchete,resumoDia:e.resumoDia,
 noticias:(e.noticias||[]).map(n=>({nicho:nicho(n.secao),destaque:!!n.destaque,manchete:n.titulo,resumo:n.resumo,porque_importa:n.porQue,selo:SELO[n.selo]||n.selo,fonte_nome:n.fonte,fonte_url:n.url,fonte2_url:n.url2,data_publicacao:n.dataPublicacao})),
 descartadas:(e.descartadas||[]).map(d=>({nicho:nicho(d.secao||d.nicho),manchete:d.titulo,motivo:d.motivo}))}}
-async function baixar(){for(const u of FONTES){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}}catch(e){}}throw 0}
+async function baixar(){for(const [u,o] of FONTES){try{const r=await fetch(u,{cache:'no-store',...o});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}}catch(e){}}throw 0}
 function abrir(i){atual=i;edicao=adaptar(edicoes[i]);aba='hoje';filtro='todos';aberta=null;render();scrollTo({top:0})}
 async function carregar(){try{edicoes=(await baixar()).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));abrir(0)}
 catch(e){$('#date').textContent='Sem conexão';$('#view').replaceChildren(el('p',{class:'empty'},'Não deu pra carregar as notícias. Tente de novo em instantes.'),el('button',{class:'chip',style:'margin:0 auto;display:block',onclick:carregar},'Tentar de novo'))}}

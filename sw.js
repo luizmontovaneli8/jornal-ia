@@ -1,5 +1,6 @@
 // Radar.ia — guarda o site no celular para abrir rápido; as notícias sempre vêm frescas da internet.
-const CACHE = 'radar-v5';
+const CACHE = 'radar-v6';
+const API = 'https://api.github.com/repos/luizmontovaneli8/jornal-ia/contents/edicoes.json?ref=main';
 const RAW = 'https://raw.githubusercontent.com/luizmontovaneli8/jornal-ia/main/edicoes.json';
 const BASE = ['./', 'index.html', 'edicoes.json', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -21,6 +22,7 @@ const fresco = (req, chave) => fetch(req, { cache: 'no-store' }).then(r => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (e.request.url === RAW) { e.respondWith(fresco(e.request, RAW)); return; }
+  if (e.request.url === API) { e.respondWith(fresco(e.request, API)); return; }
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
   if (e.request.mode === 'navigate') { e.respondWith(fresco(e.request, './').then(r => r || caches.match('index.html'))); return; }
