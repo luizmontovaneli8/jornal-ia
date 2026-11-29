@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 200" width="630" height="200" role="img" aria-label="radar.ia">
+  <title>radar.ia</title>
+  <rect width="630" height="200" rx="12" fill="#07140F"/>
+  <!-- Logo radar.ia — versão com fundo escuro embutido -->
+  <!-- Cores: branco #EAF6EF, verde #3DFFA2 -->
+  <g fill="none" stroke="#EAF6EF" stroke-width="13" stroke-linecap="round">
+    <path d="M46 150 V112 Q46 80 82 80"/>
+    <circle cx="135" cy="115" r="35"/><path d="M170 80 V150"/>
+    <circle cx="225" cy="115" r="35"/><path d="M260 38 V150"/>
+    <circle cx="315" cy="115" r="35"/><path d="M350 80 V150"/>
+    <path d="M382 150 V112 Q382 80 418 80"/>
+  </g>
+  <circle cx="448" cy="144" r="8" fill="#3DFFA2"/>
+  <circle cx="448" cy="144" r="8" fill="none" stroke="#3DFFA2" stroke-width="2">
+    <animate attributeName="r" from="8" to="26" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" from="1" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <g fill="none" stroke="#3DFFA2" stroke-width="13" stroke-linecap="round">
+    <path d="M482 80 V150"/><circle cx="532" cy="115" r="35"/><path d="M567 80 V150"/>
+  </g>
+  <circle cx="482" cy="52" r="7.5" fill="#3DFFA2"/>
+  <rect x="583" y="76" width="28" height="80" rx="2" fill="#3DFFA2">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+</svg>

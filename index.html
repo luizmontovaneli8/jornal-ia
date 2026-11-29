@@ -1,231 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar.ia</title>
+<meta name="theme-color" content="#07140F">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Gazeta da IA">
-<meta name="theme-color" content="#f6f8ff">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Gazeta da IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: painel claro e calmo, leitura rápida pela manhã
-   IDEA: um feed de notícias de app, cartões limpos sobre fundo claro
-   PICTURE: o card de destaque do dia, grande, no topo
-   COLOUR and TYPE: branco e azul bem claro, tinta escura, cobalto como cor principal; Space Grotesk nos títulos, Inter no texto
-   LAYOUT: topo simples, filtros em pílulas, destaque, três destaques por editoria, lista de cartões */
-:root{color-scheme:light dark;
---bg:light-dark(#f6f8ff,#0b0e18);--card:light-dark(#ffffff,#141927);--ink:light-dark(#141824,#e8ebf5);--soft:light-dark(#5b6275,#9aa2b8);--line:light-dark(#e3e7f3,#252c40);
---ia:light-dark(#1240e0,#7d9bff);--saas:light-dark(#d9480f,#ff9a66);--vibe:light-dark(#0b7a75,#4fd1c5);--claude:light-dark(#6d28d9,#b69cff);
---ia-bg:light-dark(#eef2ff,#18214a);--saas-bg:light-dark(#fff1e8,#3a2014);--vibe-bg:light-dark(#e6f6f5,#0f2f2d);--claude-bg:light-dark(#f3eeff,#26193f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 48px}
-a{color:inherit}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 8px}
-.logo{display:flex;align-items:center;gap:12px}
-.mark{width:40px;height:40px;border-radius:12px;background:var(--ia);display:grid;place-items:center}
-.logo h1{font:700 22px/1.1 "Space Grotesk",Inter,sans-serif;margin:0}
-.logo p{margin:2px 0 0;font-size:13px;color:var(--soft)}
-.meta{font-size:14px;color:var(--soft);text-align:right}
-.meta b{display:block;color:var(--ink);font-weight:600;font-size:15px}
-.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
-button,select{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
-select{border-radius:12px;padding:0 12px}
-.pills button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ia);outline-offset:2px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;overflow:hidden}
-.hero .main{padding:clamp(22px,3.5vw,40px)}
-.hero h2{font:700 clamp(28px,4vw,44px)/1.1 "Space Grotesk",Inter,sans-serif;margin:10px 0 14px;text-wrap:balance}
-.hero .dek{font-size:17px;margin:0 0 18px;max-width:62ch}
-.hero aside{background:var(--ia-bg);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px}
-.hero aside h3{font:600 15px "Space Grotesk",Inter,sans-serif;margin:0;color:var(--ia)}
-.hero aside p{margin:0}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tbg);color:var(--tc)}
-.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc)}
-[data-s=IA]{--tc:var(--ia);--tbg:var(--ia-bg)}[data-s=SaaS]{--tc:var(--saas);--tbg:var(--saas-bg)}[data-s=Vibecoding]{--tc:var(--vibe);--tbg:var(--vibe-bg)}[data-s=Claude]{--tc:var(--claude);--tbg:var(--claude-bg)}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ia);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
-.why{font-size:15px;color:var(--soft);margin:0}
-.why strong{color:var(--ink);font-weight:600}
-h3.sec{font:700 22px "Space Grotesk",Inter,sans-serif;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
-h3.sec i{width:12px;height:12px;border-radius:4px;background:var(--tc)}
-h3.sec small{font:500 14px Inter,sans-serif;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-article{padding:20px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--tc)}
-article h4{font:600 19px/1.3 "Space Grotesk",Inter,sans-serif;margin:0;text-wrap:balance}
-article p{margin:0}
-.src{margin-top:auto;padding-top:6px;font-size:14px}
-.src a{color:var(--tc);font-weight:600;text-underline-offset:3px}
-.chk{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px}
-.chk.ok{background:light-dark(#e7f6ec,#11301c);color:light-dark(#1b6b35,#7ee2a0)}
-.chk.one{background:light-dark(#fff6db,#3a3010);color:light-dark(#8a5a00,#ffd36b)}
-.pd{color:var(--soft)}
-.desc{margin-top:32px;padding:4px 18px}
-.desc summary{min-height:48px;display:flex;align-items:center;font:600 16px "Space Grotesk",Inter,sans-serif;cursor:pointer}
-.desc ul{margin:0 0 14px;padding-left:18px}.desc li{margin:0 0 10px;font-size:15px}.desc li span{color:var(--soft)}
-.empty{padding:60px 0;text-align:center;color:var(--soft)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--card);font-weight:600;font-size:14px;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.on{opacity:1}
-footer{margin-top:40px;font-size:13px;color:var(--soft);text-align:center}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}}
-@media(max-width:600px){
-  body{font-size:16px}
-  .wrap{padding:0 14px calc(32px + env(safe-area-inset-bottom))}
-  header{padding:16px 0 4px;gap:8px}
-  .mark{width:34px;height:34px;border-radius:10px}
-  .logo h1{font-size:20px}
-  .logo p{font-size:12px}
-  .meta{width:100%;font-size:13px;display:flex;justify-content:space-between;gap:8px}
-  .meta b{display:inline;font-size:14px}
-  .bar{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -14px;padding:10px 14px;gap:8px;border-bottom:1px solid var(--line)}
-  .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;scroll-snap-type:x proximity}
-  .pills::-webkit-scrollbar{display:none}
-  .pills button{flex:none;padding:0 16px}
-  .tools{width:100%;flex-wrap:nowrap}
-  .tools>*{flex:1;font-size:14px;padding:0 10px}
-  main{padding-top:14px}
-  .card{border-radius:16px}
-  .hero .main{padding:20px 18px}
-  .hero h2{font-size:clamp(24px,7vw,30px);margin:10px 0 10px}
-  .hero .dek{font-size:16px;margin-bottom:12px}
-  .go{width:100%;justify-content:center}
-  .hero aside{padding:18px}
-  h3.sec{font-size:19px;margin:28px 0 10px}
-  .grid{gap:12px}
-  article{padding:16px}
-  article h4{font-size:18px}
-  .src a{display:inline-flex;min-height:36px;align-items:center}
-}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+:root{--bg:#07140F;--card:#0E1F18;--line:#1C3328;--deep:#0A1812;--txt:#EAF6EF;--sub:#B3C7BC;--mut:#8EA699;--acc:#3DFFA2;--ok:#8FD18F;--bad:#FF8A8A;
+--ia:#3DFFA2;--saas:#7FC8FF;--vibecoding:#B9A2FF;--claude:#FFB37A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{color:#9DFFCF}
+.app{max-width:560px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:block;height:36px;width:auto;margin-left:-6px}
+.date{font-size:26px;font-weight:700;letter-spacing:-.8px;margin:2px 0 0}
+.count{font-size:11px;font-weight:600;color:var(--bg);background:var(--acc);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #1C3328;background:#0E1F18;color:#D6D6DC;font:500 13px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;text-transform:uppercase}
+.ok{color:var(--ok)}
+.hero h2{margin:0;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.4px}
+.card p{margin:0;font-size:14px;line-height:1.5;color:var(--sub)}
+.why{background:var(--deep);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#D6D6DC}
+.why b{color:var(--txt)}
+.src{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
+.src a{font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{border-radius:20px;padding:16px;gap:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.mini h3{margin:0;font-size:15px;line-height:1.3;font-weight:600}
+.mini .tag{font-size:11px;text-transform:uppercase}
+.mini .seal{font-size:10px}
+.mini.open{grid-column:1/-1}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:40px 10px}
+.sect{font-size:12px;color:var(--mut);margin:6px 2px 0}
+.lede{margin:0 2px;font-size:14px;line-height:1.5;color:var(--sub)}
+.arch[aria-current=true]{border-color:var(--acc)}
+.disc h3{margin:0;font-size:15px;color:#9298A2;text-decoration:line-through;font-weight:600}
+.disc .why{color:var(--bad)}
+.arch{display:flex;flex-direction:row;justify-content:space-between;align-items:center;cursor:pointer;font:inherit;color:inherit;width:100%;text-align:left}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:528px;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;justify-content:space-around;padding:6px;z-index:5}
+.tab{background:none;border:0;color:var(--mut);font:500 13px Inter,sans-serif;padding:14px 16px;border-radius:16px;cursor:pointer}
+.tab[aria-current=page]{color:var(--txt);font-weight:600;background:#163026}
+@media (min-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">
-      <div class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
-      <div><h1>Gazeta da IA</h1><p>IA, SaaS, vibecoding e Claude — atualizado toda manhã</p></div>
-    </div>
-    <div class="meta"><b id="dia">Carregando…</b><span id="ed"></span></div>
-  </header>
-  <nav class="bar">
-    <div class="pills" role="group" aria-label="Assuntos">
-      <button data-f="Tudo" aria-pressed="true">Tudo</button>
-      <button data-f="IA" aria-pressed="false">IA</button>
-      <button data-f="SaaS" aria-pressed="false">SaaS</button>
-      <button data-f="Vibecoding" aria-pressed="false">Vibecoding</button>
-      <button data-f="Claude" aria-pressed="false">Claude</button>
-    </div>
-    <div class="tools">
-      <select id="arq" aria-label="Edições anteriores"></select>
-      <button id="copiar">Copiar em tópicos</button>
-      <button id="instalar" hidden>Instalar como app</button>
-    </div>
-  </nav>
-  <main id="main"><p class="empty">Buscando as notícias de hoje…</p></main>
-  <footer>Montado pelo Claude toda manhã. Cada notícia é conferida na fonte oficial ou em 2+ fontes independentes; o que não se confirma vai para a lista de descartadas.</footer>
+<div class="app">
+<header>
+<div>
+<img class="brand" src="logo.svg" alt="radar.ia" width="113" height="36">
+<h1 class="date" id="date">Carregando…</h1>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<span class="count mono" id="count">— ✓</span>
+</header>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por nicho"></div>
+<main id="view" aria-live="polite"></main>
+</div>
+<nav class="tabs" aria-label="Seções">
+<button class="tab" data-tab="hoje" aria-current="page">Hoje</button>
+<button class="tab" data-tab="arquivo">Arquivo</button>
+<button class="tab" data-tab="descartadas">Descartadas</button>
+</nav>
 <script>
-{
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const okUrl=u=>/^https:\/\//.test(u||'');
-const SEC=['Claude','IA','SaaS','Vibecoding'];
-const NOME={Claude:'Claude / Anthropic',IA:'Inteligência Artificial',SaaS:'SaaS e negócios',Vibecoding:'Vibecoding'};
-const secOf=s=>SEC.includes(s)?s:'IA';
-const main=document.getElementById('main');
-let eds=[],cur=0,f='Tudo';
-try{f=localStorage.getItem('gz-f')||'Tudo'}catch(e){}
-
-const fmt=d=>{const [y,m,dd]=String(d).split('-').map(Number);const s=new Date(y,m-1,dd).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
-
-const chk=n=>n.selo?`<span class="chk ok">✓ ${esc(String(n.selo).charAt(0)+String(n.selo).slice(1).toLowerCase())}</span>`:n.checagem==='confirmada'?'<span class="chk ok">✓ Confirmada em 2 fontes</span>':n.checagem?'<span class="chk one">Fonte única — leia com atenção</span>':'';
-const links=n=>[[n.fonte,n.url],[n.fonte2,n.url2]].filter(([f,u])=>f||u).map(([f,u])=>okUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f||'Ver fonte')} ↗</a>`:esc(f)).join(' · ');
-const pub=n=>/^\d{4}-\d{2}-\d{2}$/.test(n.dataPublicacao||'')?`<span class="pd"> · publicado em ${esc(n.dataPublicacao.split('-').reverse().join('/'))}</span>`:'';
-const card=n=>{const s=secOf(n.secao);return `<article class="card" data-s="${s}">
-  <span class="tag" style="align-self:flex-start">${esc(s)}</span>
-  <h4>${esc(n.titulo)}</h4>
-  <p>${esc(n.resumo)}</p>
-  ${n.porQue?`<p class="why"><strong>Por que importa:</strong> ${esc(n.porQue)}</p>`:''}
-  ${chk(n)}
-  <div class="src">${links(n)}${pub(n)}</div>
-</article>`};
-
+const NICHOS=[{id:'todos',nome:'Tudo'},{id:'ia',nome:'IA'},{id:'saas',nome:'SaaS'},{id:'vibecoding',nome:'Vibe'},{id:'claude',nome:'Claude'}];
+const NOMES={ia:'IA',saas:'SaaS',vibecoding:'Vibecoding',claude:'Claude'};
+let edicao=null,filtro='todos',aba='hoje',aberta=null;
+const $=s=>document.querySelector(s);
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function urlSegura(u){try{const x=new URL(u,location.href);return /^https?:$/.test(x.protocol)?x.href:'#'}catch(e){return '#'}}
+function cor(n){return `var(--${NOMES[n]?n:'ia'})`}
+function dataBonita(iso){if(!iso)return'';const d=new Date(iso+'T12:00:00');if(isNaN(d))return iso;const hoje=new Date();const mesmo=d.toDateString()===hoje.toDateString();const t=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','');return(mesmo?'Hoje, ':'')+t}
+function why(n){return el('div',{class:'why'},el('b',{},'Por que importa: '),n.porque_importa||'')}
+function fonte(n){const links=[[n.fonte_url,'Abrir fonte →'],[n.fonte2_url,'2ª fonte →']].filter(([u])=>u&&urlSegura(u)!=='#');
+return el('div',{class:'src'},el('span',{},[n.fonte_nome,n.data_publicacao&&dataBonita(n.data_publicacao)].filter(Boolean).join(' · ')),el('span',{style:'display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end'},links.map(([u,t])=>el('a',{href:urlSegura(u),target:'_blank',rel:'noopener noreferrer'},t))))}
+function selo(n){return '✓ '+(n.selo||'checada')}
+function hero(n){return el('article',{class:'card hero'},
+el('div',{class:'meta mono'},el('span',{style:`color:${cor(n.nicho)}`},(NOMES[n.nicho]||n.nicho)+' · destaque'),el('span',{class:'ok'},selo(n))),
+el('h2',{},n.manchete),el('p',{},n.resumo),why(n),fonte(n))}
+function mini(n,i){const open=aberta===i;const b=el('button',{class:'card mini'+(open?' open':''),'aria-expanded':String(open),onclick:()=>{aberta=open?null:i;render()}},
+el('span',{class:'tag mono',style:`color:${cor(n.nicho)}`},NOMES[n.nicho]||n.nicho),el('h3',{},n.manchete),
+open?[el('p',{},n.resumo),why(n)]:null,el('span',{class:'seal mono ok'},selo(n)));
+return open?el('div',{style:'grid-column:1/-1;display:flex;flex-direction:column;gap:8px'},b,el('div',{style:'padding:0 6px'},fonte(n))):b}
+function renderHoje(){const lista=(edicao.noticias||[]).filter(n=>filtro==='todos'||n.nicho===filtro);
+if(!lista.length)return el('p',{class:'empty'},'Nenhuma notícia checada desse nicho hoje.');
+let iDest=lista.findIndex(n=>n.destaque);if(iDest<0)iDest=0;
+const resto=lista.map((n,i)=>[n,i]).filter(([,i])=>i!==iDest);
+return el('div',{style:'display:flex;flex-direction:column;gap:12px'},filtro==='todos'&&edicao.resumoDia?el('p',{class:'lede'},edicao.resumoDia):null,hero(lista[iDest]),resto.length?el('div',{class:'grid'},resto.map(([n,i])=>mini(n,i))):null)}
+function renderDesc(){const d=edicao.descartadas||[];
+return el('div',{style:'display:flex;flex-direction:column;gap:10px'},el('p',{class:'sect mono'},`${d.length} notícia(s) não passaram na checagem hoje`),
+d.length?d.map(x=>el('article',{class:'card disc'},NOMES[x.nicho]?el('span',{class:'mono',style:`font-size:11px;color:${cor(x.nicho)}`},NOMES[x.nicho].toUpperCase()):null,el('h3',{},x.manchete),el('div',{class:'why mono'},'[X] '+(x.motivo||'não confirmada')))):el('p',{class:'empty'},'Nada descartado hoje.'))}
+function renderArq(){
+return el('div',{style:'display:flex;flex-direction:column;gap:10px'},el('p',{class:'sect mono'},'Todas as edições'),
+edicoes.length>1?edicoes.map((x,i)=>el('button',{class:'card arch','aria-current':String(i===atual),onclick:()=>abrir(i)},el('span',{style:'font-weight:600'},dataBonita(x.data)),el('span',{class:'mono ok',style:'font-size:12px'},(x.noticias||[]).length+' ✓'))):el('p',{class:'empty'},'O arquivo aparece aqui a partir da segunda edição.'))}
 function render(){
-  const e=eds[cur];
-  if(!e){main.innerHTML='<p class="empty">Nenhuma edição publicada ainda.</p>';return}
-  document.getElementById('dia').textContent=fmt(e.data);
-  document.getElementById('ed').textContent=(cur===0?'Edição de hoje':'Edição anterior')+(e.geradoEm?` · ${new Date(e.geradoEm).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'');
-  document.querySelectorAll('.pills button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
-  const ns=e.noticias||[];
-  const pool=f==='Tudo'?ns:ns.filter(n=>secOf(n.secao)===f);
-  const lead=pool.find(n=>n.destaque)||pool[0];
-  const hero=lead?`<section class="card hero">
-    <div class="main" data-s="${secOf(lead.secao)}">
-      <span class="tag">${esc(secOf(lead.secao))} · Destaque</span>
-      <h2>${esc(f==='Tudo'&&e.manchete?e.manchete:lead.titulo)}</h2>
-      <p class="dek">${esc(lead.resumo)}</p>
-      <p style="margin:0 0 16px">${chk(lead)}</p>
-      ${okUrl(lead.url)?`<a class="go" href="${esc(lead.url)}" target="_blank" rel="noopener">Ler na fonte</a>`:''}
-    </div>
-    <aside><h3>Resumo do dia</h3><p>${esc(e.resumoDia)}</p>${lead.porQue?`<p class="why"><strong>Por que importa:</strong> ${esc(lead.porQue)}</p>`:''}</aside>
-  </section>`:'';
-  const show=f==='Tudo'?SEC:[f];
-  const lists=show.map(s=>{
-    const l=ns.filter(n=>secOf(n.secao)===s&&n!==lead);
-    if(!l.length)return '';
-    return `<h3 class="sec" data-s="${s}"><i></i>${NOME[s]} <small>${l.length} ${l.length===1?'notícia':'notícias'}</small></h3><div class="grid">${l.map(card).join('')}</div>`;
-  }).join('');
-  const desc=Array.isArray(e.descartadas)?e.descartadas:[];
-  const descHtml=desc.length?`<details class="card desc"><summary>Descartadas na checagem (${desc.length})</summary><ul>${desc.map(d=>`<li><strong>${esc(d.titulo)}</strong><br><span>${esc(d.motivo)}</span></li>`).join('')}</ul></details>`:'';
-  main.innerHTML=hero+(lists||'<p class="empty">Nada nesta editoria hoje.</p>')+descHtml;
-}
-
-function texto(){
-  const e=eds[cur];if(!e)return'';
-  let t=`GAZETA DA IA — ${fmt(e.data)}\n\n${e.resumoDia}\n`;
-  SEC.forEach(s=>{const l=(e.noticias||[]).filter(n=>secOf(n.secao)===s);if(!l.length)return;t+=`\n${s.toUpperCase()}\n`;l.forEach(n=>{t+=`• ${n.titulo}\n  ${n.resumo}\n  Fonte: ${n.fonte} ${n.url||''}\n`})});
-  return t;
-}
-const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
-
-document.querySelectorAll('.pills button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;try{localStorage.setItem('gz-f',f)}catch(e){}render()}));
-const arq=document.getElementById('arq');
-arq.addEventListener('change',()=>{cur=Number(arq.value);render();window.scrollTo({top:0})});
-document.getElementById('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(texto());toast('Edição copiada')}catch(e){toast('Não deu para copiar aqui')}});
-
+$('#date').textContent=dataBonita(edicao.data)||'Radar.ia';
+$('#count').textContent=(edicao.noticias||[]).length+' ✓';
+const chips=$('#chips');chips.replaceChildren(...NICHOS.map(n=>el('button',{class:'chip','aria-pressed':String(filtro===n.id),onclick:()=>{filtro=n.id;aberta=null;render()}},n.nome)));
+chips.style.display=aba==='hoje'?'':'none';
+document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.tab===aba&&t.setAttribute('aria-current','page'));
+$('#view').replaceChildren(aba==='hoje'?renderHoje():aba==='descartadas'?renderDesc():renderArq());}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{if(!edicao)return;aba=t.dataset.tab;aberta=null;render();scrollTo({top:0,behavior:'smooth'})}));
+// As notícias vêm do arquivo edicoes.json do GitHub (atualizado todo dia pela tarefa do Claude).
+// Se o GitHub não responder, usa a cópia edicoes.json que vai junto com o site.
 const FONTES=['https://raw.githubusercontent.com/luizmontovaneli8/jornal-ia/main/edicoes.json','edicoes.json'];
-const carregar=async()=>{for(const u of FONTES){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))return j}}catch(e){}}throw 0};
-carregar().then(d=>{
-  eds=(Array.isArray(d)?d:[]).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
-  arq.innerHTML=eds.map((e,i)=>`<option value="${i}">${i===0?'Hoje · ':''}${esc(String(e.data).split('-').reverse().join('/'))}</option>`).join('');
-  render();
-}).catch(()=>{main.innerHTML='<p class="empty">Não consegui carregar as notícias. Recarregue a página.</p>'});
-
-const instBtn=document.getElementById('instalar');
-let deferred=null;
-window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();deferred=ev;instBtn.hidden=false});
-instBtn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;instBtn.hidden=true});
-window.addEventListener('appinstalled',()=>{instBtn.hidden=true;toast('App instalado')});
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-(async()=>{try{
-  if(!window.claude?.use)return;
-  const d=await window.claude.use('desktop');
-  if(d?.install&&await d.install.state()==='available'){
-    const b=document.getElementById('instalar');b.hidden=false;
-    b.addEventListener('click',()=>d.install.request().catch(()=>toast('Instalação cancelada')));
-  }
-}catch(e){}})();
-}
+const SELO={'CONFIRMADA (fonte oficial)':'fonte oficial','CONFIRMADA (2+ fontes)':'2+ fontes'};
+let edicoes=[],atual=0;
+const nicho=x=>String(x||'').toLowerCase();
+function adaptar(e){return{data:e.data,manchete:e.manchete,resumoDia:e.resumoDia,
+noticias:(e.noticias||[]).map(n=>({nicho:nicho(n.secao),destaque:!!n.destaque,manchete:n.titulo,resumo:n.resumo,porque_importa:n.porQue,selo:SELO[n.selo]||n.selo,fonte_nome:n.fonte,fonte_url:n.url,fonte2_url:n.url2,data_publicacao:n.dataPublicacao})),
+descartadas:(e.descartadas||[]).map(d=>({nicho:nicho(d.secao||d.nicho),manchete:d.titulo,motivo:d.motivo}))}}
+async function baixar(){for(const u of FONTES){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}}catch(e){}}throw 0}
+function abrir(i){atual=i;edicao=adaptar(edicoes[i]);aba='hoje';filtro='todos';aberta=null;render();scrollTo({top:0})}
+async function carregar(){try{edicoes=(await baixar()).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));abrir(0)}
+catch(e){$('#date').textContent='Sem conexão';$('#view').replaceChildren(el('p',{class:'empty'},'Não deu pra carregar as notícias. Tente de novo em instantes.'),el('button',{class:'chip',style:'margin:0 auto;display:block',onclick:carregar},'Tentar de novo'))}}
+carregar();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

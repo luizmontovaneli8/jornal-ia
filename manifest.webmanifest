@@ -1,14 +1,11 @@
 {
-  "name": "Gazeta da IA",
-  "short_name": "Gazeta da IA",
-  "description": "Notícias checadas de IA, SaaS, vibecoding e Claude, atualizadas toda manhã.",
-  "lang": "pt-BR",
+  "name": "Radar.ia",
+  "short_name": "Radar.ia",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f6f8ff",
-  "theme_color": "#f6f8ff",
+  "background_color": "#07140F",
+  "theme_color": "#07140F",
+  "lang": "pt-BR",
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,10 +18,17 @@
       "type": "image/png"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
-  ]
+  ],
+  "description": "Notícias checadas de IA, SaaS, vibecoding e Claude, todo dia.",
+  "scope": "./"
 }
