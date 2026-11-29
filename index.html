@@ -86,9 +86,39 @@ body.locked{overflow:hidden}body.locked .app{visibility:hidden}
 @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media (prefers-reduced-motion:reduce){.bub,.dots span,.shake{animation:none}.gate{transition:none}}
+.ob{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;padding:24px;transition:opacity .45s ease}
+.ob[hidden]{display:none}.ob.saindo{opacity:0;pointer-events:none}
+.ob-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:20px;animation:pop .35s ease both}
+.ob-card .brand{align-self:center}
+.ob-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ob-steps li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mut);transition:color .3s}
+.ob-steps li.on,.ob-steps li.ok{color:var(--txt)}
+.ob-ic{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.ob-steps li.on .ob-ic{border-color:var(--acc);border-right-color:transparent;animation:gira .8s linear infinite}
+.ob-steps li.ok .ob-ic{background:var(--acc);border-color:var(--acc)}
+.ob-ic svg{opacity:0;transition:opacity .2s}.ob-steps li.ok .ob-ic svg{opacity:1}
+.ob-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.ob-bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .6s ease}
+.ob-fim{text-align:center;font-size:24px;line-height:1.2;font-weight:700;margin:0;opacity:0;transform:translateY(6px);transition:all .45s ease;min-height:58px}
+.ob-fim b{color:var(--acc);letter-spacing:1px}
+.ob-fim.mostra{opacity:1;transform:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ob-card{animation:none}.ob-steps li.on .ob-ic{animation:none}.ob,.ob-fim,.ob-bar i{transition:none}}
 </style>
 </head>
 <body>
+<div class="ob" id="ob" hidden>
+<div class="ob-card" role="status" aria-live="polite">
+<img class="brand" src="logo.svg" alt="radar.ia" width="113" height="36">
+<ol class="ob-steps" id="obsteps">
+<li><span class="ob-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#07140F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Acesso liberado</li>
+<li><span class="ob-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#07140F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Verificando as notícias do dia</li>
+<li><span class="ob-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#07140F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Tudo pronto</li>
+</ol>
+<div class="ob-bar"><i id="obbar"></i></div>
+<p class="ob-fim" id="obfim">Bem-vindo de volta, <b>MAGNATA!</b></p>
+</div>
+</div>
 <div class="gate" id="gate" hidden>
 <div class="g-in">
 <div class="g-top"><img class="brand" src="logo.svg" alt="radar.ia" width="113" height="36"><span class="g-st"><i></i>online</span></div>
@@ -101,6 +131,7 @@ body.locked{overflow:hidden}body.locked .app{visibility:hidden}
 </div>
 </div>
 <script>
+let avisarPronto;window.radarPronto=new Promise(r=>avisarPronto=r);
 {
 // Tela de boas-vindas com senha (não é segurança de verdade: a senha fica no código da página).
 const SENHA='magnata',CHAVE='radar-liberado';
@@ -112,11 +143,18 @@ function bolha(txt,quem){const b=document.createElement('div');b.className='bub 
 async function fala(txt,ms=750){const d=document.createElement('div');d.className='bub bot dots';d.setAttribute('aria-label','digitando');d.innerHTML='<span></span><span></span><span></span>';msgs.append(d);msgs.scrollTop=msgs.scrollHeight;await espera(ms);d.remove();bolha(txt,'bot')}
 const travar=v=>{inp.disabled=v;btn.disabled=v};
 let erros=0;
-async function abrir(){travar(true);await fala('Senha certa! Abrindo as notícias de hoje…',600);try{localStorage.setItem(CHAVE,'1')}catch(e){}await espera(700);gate.classList.add('saindo');document.body.classList.remove('locked');await espera(460);gate.hidden=true}
+async function onboard(){const ob=document.getElementById('ob'),li=[...document.querySelectorAll('#obsteps li')],bar=document.getElementById('obbar'),fim=document.getElementById('obfim');
+ob.hidden=false;const passo=(i,pct)=>{li.forEach((x,j)=>{x.classList.toggle('ok',j<i);x.classList.toggle('on',j===i)});bar.style.width=pct+'%'};
+passo(0,10);await espera(700);passo(1,40);
+await Promise.all([espera(1300),Promise.race([window.radarPronto,new Promise(r=>setTimeout(r,5000))])]);
+passo(2,80);await espera(600);passo(3,100);fim.classList.add('mostra');await espera(1500);
+document.body.classList.remove('locked');gate.hidden=true;ob.classList.add('saindo');await espera(460);ob.hidden=true}
+async function abrir(){travar(true);await fala('Senha certa! 🔓',500);try{localStorage.setItem(CHAVE,'1')}catch(e){}await espera(500);await onboard()}
 form.addEventListener('submit',async ev=>{ev.preventDefault();const v=inp.value.trim().toLowerCase();if(!v)return;bolha('•'.repeat(Math.min(inp.value.length,12)),'me');inp.value='';
 if(v===SENHA){abrir();return}
 erros++;travar(true);form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');
 await fala(erros<3?'Hmm, não é essa. Tenta de novo 😉':'Ainda não. Dica: pede a senha pro Luiz.',650);travar(false);inp.focus()});
+if(liberado){document.body.classList.add('locked');onboard()}
 if(!liberado){document.body.classList.add('locked');gate.hidden=false;
 (async()=>{await espera(300);await fala('Olá! 👋 Bem-vindo ao Radar.ia.',700);await fala('Aqui você encontra as notícias de IA, SaaS, vibecoding e Claude, checadas todo dia às 5h43.',900);await fala('Pra conferir todas as notícias atualizadas, digite a senha de acesso.',800);travar(false);inp.focus({preventScroll:true})})()}
 }
@@ -199,7 +237,7 @@ function carregarDia(s){dia=s;filtro='todos';aberta=null;edicao=adaptar(edicoes.
 async function iniciar(){try{edicoes=(await baixar()).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)))}catch(e){edicoes=[]}
 if(!edicoes.length){$('#date').textContent='Sem conexão';$('#view').replaceChildren(el('p',{class:'empty'},'Não deu pra carregar as notícias. Tente de novo em instantes.'));return}
 atual=adaptar(edicoes[0]);dia=atual.data||iso(new Date());edicao=atual;render()}
-iniciar();
+iniciar().finally(()=>avisarPronto&&avisarPronto());
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>

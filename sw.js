@@ -1,5 +1,5 @@
 // Radar.ia — guarda o site no celular para abrir rápido; as notícias sempre vêm frescas da internet.
-const CACHE = 'radar-v8';
+const CACHE = 'radar-v9';
 const API = 'https://api.github.com/repos/luizmontovaneli8/jornal-ia/contents/edicoes.json?ref=main';
 const RAW = 'https://raw.githubusercontent.com/luizmontovaneli8/jornal-ia/main/edicoes.json';
 const BASE = ['./', 'index.html', 'edicoes.json', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
