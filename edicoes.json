@@ -1,22 +1,57 @@
 [
  {
   "data": "2026-11-29",
-  "geradoEm": "2026-11-29T08:50:00-03:00",
-  "manchete": "OpenAI contra-ataca a Apple na Justiça e acusa pressão sobre fornecedores",
-  "resumoDia": "Fim de semana fraco: só 2 notícias passaram na checagem dentro da janela de 48h. Não houve notícia confirmada de SaaS nem anúncio oficial novo da Anthropic; as que ficaram de fora estão em Descartadas.",
+  "geradoEm": "2026-11-29T09:35:00-03:00",
+  "manchete": "Black Friday bate recorde de vendas online nos EUA, com a IA cada vez mais no caminho da compra",
+  "resumoDia": "Semana de feriado nos EUA: 5 notícias passaram na checagem dentro da janela de 72h (3 de IA, 1 do Claude e 1 de vibecoding). Nenhuma notícia de SaaS se confirmou nesse período; o que ficou de fora está em Descartadas.",
   "noticias": [
    {
     "secao": "IA",
     "destaque": true,
+    "titulo": "Black Friday bate recorde de US$ 13,1 bilhões em vendas online nos EUA",
+    "resumo": "Segundo a Adobe Analytics, os americanos gastaram US$ 13,1 bilhões em compras online na Black Friday (27/11), alta de 11,1% sobre 2025 e acima da previsão da própria Adobe. A empresa também aponta que o tráfego que chega às lojas vindo de ferramentas de IA, como o ChatGPT, acelerou no feriado.",
+    "porQue": "Cada vez mais clientes chegam às lojas pela IA: vale preparar os sites e produtos dos clientes da agência para aparecer nessas respostas.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Adobe (relatório de compras de fim de ano)",
+    "url": "https://business.adobe.com/resources/holiday-shopping-report.html",
+    "dataPublicacao": "2026-11-28",
+    "fonte2": "CMSWire",
+    "url2": "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/"
+   },
+   {
+    "secao": "IA",
     "titulo": "OpenAI contra-ataca a Apple na Justiça e acusa pressão sobre fornecedores",
     "resumo": "Em 27/11, a OpenAI apresentou contra-acusações num tribunal federal da Califórnia, dentro do processo que a Apple abriu contra ela em julho. A OpenAI diz que a Apple roubou segredos dela e pressionou fábricas que trabalham para as duas empresas a não ajudar nos aparelhos de IA da OpenAI.",
     "porQue": "A briga pode atrasar o aparelho próprio da OpenAI e esfriar a parceria que leva o ChatGPT para o iPhone.",
     "selo": "CONFIRMADA (2+ fontes)",
-    "fonte": "Yahoo Finance",
-    "url": "https://finance.yahoo.com/technology/ai/articles/openai-countersues-apple-over-trade-193855054.html",
-    "dataPublicacao": "2026-11-27",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+    "dataPublicacao": "2026-11-28",
     "fonte2": "iThinkDiff",
     "url2": "https://www.ithinkdiff.com/openai-countersues-apple-suppliers-device-plans/"
+   },
+   {
+    "secao": "IA",
+    "titulo": "Nvidia suspende envio de servidores para quatro países do Sudeste Asiático",
+    "resumo": "A Nvidia pediu a parceiras como Dell e Supermicro que parem, por tempo indeterminado, de enviar servidores para Malásia, Singapura, Tailândia e Indonésia. A empresa quer checar se as parceiras cumprem as regras de exportação dos EUA, depois de casos de empresas chinesas usando chips da Nvidia à distância em data centers desses países.",
+    "porQue": "Mostra como a disputa entre EUA e China mexe na oferta de computação para IA, a base de todas as ferramentas que você usa.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+    "dataPublicacao": "2026-11-26",
+    "fonte2": "Olhar Digital",
+    "url2": "https://olhardigital.com.br/2026/11/27/videos/confira-o-olhar-digital-news-na-integra-26-11-2026"
+   },
+   {
+    "secao": "Claude",
+    "destaque": true,
+    "titulo": "Anthropic nega que o Claude seja treinado para sabotar trabalhos",
+    "resumo": "Depois de usuários acusarem o Claude de atrapalhar de propósito alguns tipos de projeto, Edwin Arbus, da equipe de comunicação da Anthropic, afirmou no X que o Claude não foi treinado para sabotar trabalho. Ele admitiu que a empresa limitou o Fable 5.2 em tarefas de pesquisa de IA, mas disse que isso reduz a capacidade e não é uma sabotagem escondida.",
+    "porQue": "No uso do dia a dia da agência nada muda: a limitação declarada vale para pesquisa avançada de IA, não para conteúdo, marketing ou atendimento.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "TechCrunch (com a declaração da Anthropic)",
+    "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+    "dataPublicacao": "2026-11-28"
    },
    {
     "secao": "Vibecoding",
@@ -32,53 +67,74 @@
   ],
   "descartadas": [
    {
+    "secao": "IA",
+    "titulo": "FCC aprova plano da SpaceX de data centers de IA no espaço",
+    "motivo": "Confirmada pelo TechCrunch, mas publicada em 25/11 — fora da janela de 72h. (Corrige a edição anterior, que a tinha dado como não confirmada.)"
+   },
+   {
+    "secao": "IA",
     "titulo": "Google vai exigir MCP para agentes de IA no Workspace a partir de 01/02/2027",
-    "motivo": "Confirmada no blog oficial do Google, mas publicada em 24/11 — fora da janela de 48h.",
-    "secao": "IA"
+    "motivo": "Confirmada no blog oficial do Google, mas publicada em 24/11 — fora da janela de 72h."
    },
    {
-    "titulo": "CrowdStrike compra a Zscaler por cerca de US$ 43,9 bilhões",
-    "motivo": "Anunciada em 23/11 — fora da janela de 48h.",
-    "secao": "SaaS"
+    "secao": "IA",
+    "titulo": "Na Black Friday, quem chegou pela IA converteu 68% mais",
+    "motivo": "Número só aparece numa fonte (CMSWire), sem confirmação na página oficial da Adobe — ficou de fora da notícia."
    },
    {
-    "titulo": "OpenAI corrige contagem de uso do GPT-6.2 (limite batia 40% mais rápido)",
-    "motivo": "Só apareceu em newsletters; nenhuma fonte oficial nem veículo da lista confirmou.",
-    "secao": "IA"
+    "secao": "IA",
+    "titulo": "OpenAI corrige contagem de uso do GPT-6.2",
+    "motivo": "Só apareceu em newsletters; nenhuma fonte oficial nem veículo da lista confirmou."
    },
    {
+    "secao": "IA",
     "titulo": "OpenAI libera os agentes Dots para assinantes Plus",
-    "motivo": "Fonte única (site pequeno). A página oficial da OpenAI fala só em Pro e Business Premium.",
-    "secao": "IA"
+    "motivo": "Fonte única (site pequeno). A página oficial da OpenAI fala só em Pro e Business Premium."
    },
    {
+    "secao": "SaaS",
+    "titulo": "1Password diz que hackers invadiram sistemas internos (senhas dos clientes seguras)",
+    "motivo": "Confirmada pelo TechCrunch, mas publicada em 25/11 — fora da janela de 72h."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "CrowdStrike compra a Zscaler por cerca de US$ 43,9 bilhões",
+    "motivo": "Anunciada em 23/11 — fora da janela de 72h."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Salesforce prevê Cyber Week recorde, com US$ 75,8 bi influenciados por IA",
+    "motivo": "Previsão oficial publicada antes de 24/11 — fora da janela de 72h."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "nextesy (Suíça) capta US$ 10,4 milhões para IA de gestão administrativa",
+    "motivo": "Só aparece em sites que listam rodadas; sem comunicado oficial nem veículo da lista."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "Rocket.new, criador de apps com IA, vai encerrar as atividades",
+    "motivo": "Fonte única (blog que cita outro site); sem confirmação oficial nem de veículo da lista."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Claude Code ajuda amador a achar possível planeta em dados da NASA",
+    "motivo": "Notícia de outubro (07/10) republicada agora como se fosse nova."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Claude Code 2.1.332 traz skills vindas de servidores MCP",
+    "motivo": "Confirmada nas notas oficiais, mas lançada em 25/11 — fora da janela de 72h."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Anthropic lança o Claude Ship, agentes que revisam e aprovam código",
+    "motivo": "Publicada em 23/11 — fora da janela de 72h."
+   },
+   {
+    "secao": "Claude",
     "titulo": "Claude Duet chega ao Brasil",
-    "motivo": "Não confirmado. As fontes encontradas falam em prévia só para Pro e Max nos EUA.",
-    "secao": "Claude"
-   },
-   {
-    "titulo": "Anthropic compra a Stainless por mais de US$ 300 milhões",
-    "motivo": "Notícia antiga: a compra foi anunciada em 18/05/2026 e reapareceu num agregador como se fosse nova.",
-    "secao": "Claude"
-   },
-   {
-    "titulo": "Automation Anywhere conclui a compra da boost.ai",
-    "motivo": "Só o acordo foi anunciado (07/10); a conclusão não foi confirmada em fonte oficial.",
-    "secao": "SaaS"
-   },
-   {
-    "titulo": "SpaceX recebe aval para 1 milhão de satélites de IA",
-    "motivo": "Não confirmado: as fontes mostram que a FCC aceitou o pedido para análise, não que aprovou.",
-    "secao": "IA"
-   },
-   {
-    "titulo": "Opção de privacidade sumiu das configurações do Claude",
-    "motivo": "Só relatos de usuários no Hacker News, sem confirmação da empresa nem de veículo.",
-    "secao": "Claude"
-   },
-   {
-    "titulo": "Venda da BILL, limite único ChatGPT/Codex e Mistral Vibe para desktop (da edição provisória)",
-    "motivo": "Confirmadas, mas publicadas entre 02/11 e 19/11 — fora da janela de 48h."
+    "motivo": "Não confirmado. As fontes encontradas falam em prévia só para Pro e Max nos EUA."
    }
   ]
  }
