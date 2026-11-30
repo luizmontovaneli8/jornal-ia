@@ -1,0 +1,35 @@
+name: Notificar edição nova (ntfy)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - edicoes.json
+      - .github/workflows/notificar.yml
+  workflow_dispatch:
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar aviso para o celular
+        env:
+          NTFY_TOPIC: radar-ia-e955619dca
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          ed = json.load(open("edicoes.json"))[0]
+          d = ed["data"].split("-")
+          n = len(ed.get("noticias", []))
+          msg = {
+              "topic": os.environ["NTFY_TOPIC"],
+              "title": f"Radar.ia — edição {d[2]}/{d[1]}",
+              "message": f"{ed.get('manchete','Edição nova no ar')}\n{n} notícias checadas. Toque para abrir.",
+              "click": "https://radar-ia-jade-alpha.vercel.app/",
+              "tags": ["newspaper"],
+          }
+          req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(msg).encode("utf-8"),
+                                       headers={"Content-Type": "application/json"})
+          print(urllib.request.urlopen(req).status)
+          PY
