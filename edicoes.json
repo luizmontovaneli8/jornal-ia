@@ -1,5 +1,143 @@
 [
  {
+  "data": "2026-11-30",
+  "geradoEm": "2026-11-30T06:30:00-03:00",
+  "manchete": "Shopify diz que vendas feitas por agentes de IA triplicaram nesta Black Friday",
+  "resumoDia": "Fim de semana de feriado nos EUA, com poucas notícias novas: 5 passaram na checagem (2 do Claude, 2 de vibecoding e 1 de SaaS). IA ficou sem nenhuma confirmada e SaaS com só 1, porque o que apareceu não fechou 2 fontes ou era de antes de sexta (veja Descartadas).",
+  "noticias": [
+   {
+    "secao": "Claude",
+    "destaque": true,
+    "titulo": "Ações da Anthropic voltam a ficar acima do preço do IPO",
+    "resumo": "Na sexta (27), as ações da Anthropic (código ANT, na Nasdaq) subiram 11% e fecharam a US$ 91,88, acima dos US$ 83 da oferta inicial (IPO, a estreia na bolsa). Na terça e na quarta, o papel tinha fechado abaixo desse preço. A alta veio junto com uma recuperação geral das ações de tecnologia.",
+    "porQue": "Mostra que o mercado segue apostando na empresa por trás do Claude, a ferramenta que você usa no dia a dia da agência.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Forbes",
+    "url": "https://www.forbes.com/sites/saradorn/2026/11/27/anthropic-surges-11-in-best-day-since-ipo-boom/",
+    "dataPublicacao": "2026-11-27",
+    "fonte2": "Unite.AI",
+    "url2": "https://www.unite.ai/anthropic-shares-close-above-ipo-price-after-two-sessions-below-it/"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Parlamento britânico cobra da Anthropic relatório de segurança sem cortes",
+    "resumo": "Uma comissão do Parlamento do Reino Unido pediu à Anthropic a versão completa de um relatório do METR, grupo independente que avalia riscos de IA, sobre a velocidade com que a pesquisa da empresa está acelerando. O METR disse que a Anthropic cortou boa parte das evidências antes da publicação. O prazo para responder é 4 de dezembro.",
+    "porQue": "Pressão por transparência pode mudar como a Anthropic divulga riscos e lança novos modelos do Claude.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "The Decoder",
+    "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/",
+    "dataPublicacao": "2026-11-28",
+    "fonte2": "Venture Atlas",
+    "url2": "https://www.ventureatlas.org/news/2026-11-27-uk-anthropic-metr-letter"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": true,
+    "titulo": "Shopify: vendas feitas por agentes de IA triplicaram na Black Friday",
+    "resumo": "O presidente da Shopify, Harley Finkelstein, disse à CNBC que as vendas originadas por agentes de IA (assistentes que pesquisam e compram pelo cliente) cresceram cerca de 3,3 vezes em relação à Black Friday passada. A empresa não informou quanto isso representa em dinheiro. Na manhã de sexta, as lojas da plataforma vendiam cerca de US$ 2,3 milhões por minuto.",
+    "porQue": "Para quem vende lojas Shopify, deixar o catálogo pronto para ser lido por agentes de IA já vira argumento de venda.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "24/7 Wall St.",
+    "url": "https://247wallst.com/investing/2026/11/28/shopify-says-ai-shopping-agents-are-selling-3-3x-more-than-last-black-friday/",
+    "dataPublicacao": "2026-11-28",
+    "fonte2": "PPC Land",
+    "url2": "https://ppc.land/shopifys-president-puts-ai-agent-sales-up-3-3x-as-black-friday-opens/"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": true,
+    "titulo": "Rocket, rival indiana do Lovable, vai fechar em 31 de dezembro",
+    "resumo": "A Rocket (rocket.new), ferramenta para criar apps conversando com a IA, avisou os usuários que encerra o serviço em 31/12. Uma rodada de investimento foi cancelada depois de um problema grave de saúde do CEO, e a empresa diz que tinha caixa para poucos meses. Quem usa a plataforma pode criar até 5/12 e deve baixar projetos e dados antes do fim do ano.",
+    "porQue": "Lembra que vale guardar o código fora da ferramenta (GitHub) quando criar apps de clientes em plataformas de vibe coding.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+    "dataPublicacao": "2026-11-29",
+    "fonte2": "Inc42",
+    "url2": "https://inc42.com/buzz/accel-backed-vibe-coding-startup-rocket-to-shut-down-on-december-31/"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": false,
+    "titulo": "Replit passa a criar apps de dentro do Microsoft 365 Copilot",
+    "resumo": "Empresas no plano Enterprise do Replit agora podem conectar a conta e criar apps direto do Microsoft 365 Copilot e do Copilot Cowork, usando um plugin do Replit. Há também um agente do Replit na loja de agentes da Microsoft. A novidade saiu nas notas de versão oficiais de 27/11.",
+    "porQue": "Mostra o vibe coding entrando nas ferramentas de escritório que os clientes corporativos já usam.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Replit (changelog oficial)",
+    "url": "https://docs.replit.com/updates/2026/11/27/changelog",
+    "dataPublicacao": "2026-11-27"
+   }
+  ],
+  "descartadas": [
+   {
+    "secao": "IA",
+    "titulo": "DeepSeek contrata teste externo e modelo V4 Pro resiste a ser desligado",
+    "motivo": "Só consegui abrir uma fonte (The Next Web); a reportagem original do South China Morning Post não abriu."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Japão prepara lei com fiscalização presencial de OpenAI e Anthropic",
+    "motivo": "Reportagem do Nikkei não acessível e nenhuma fonte da lista confirmou os detalhes."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Varejistas grandes bloqueiam agentes de compra de IA",
+    "motivo": "Reportagem original da CNBC não abriu; só apareceu em agregadores."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Escolas de Los Angeles desligam o resumo de IA do Google",
+    "motivo": "Notícia de 18/11 (NBC Los Angeles), só repercutida agora — fora da janela."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Startup de robótica Embo levanta US$ 110 milhões",
+    "motivo": "Anúncio oficial de 23/11 — fora da janela."
+   },
+   {
+    "secao": "IA",
+    "titulo": "ChatGPT vai controlar o celular Android",
+    "motivo": "Baseado em análise de código do app, sem anúncio oficial — boato."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Microsoft vira cliente da Cerebras",
+    "motivo": "Só \"segundo relatos\", sem confirmação das empresas."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Lojistas da Shopify vendem US$ 7,6 bilhões na Black Friday",
+    "motivo": "Número só em sites pequenos e o percentual de crescimento diverge entre eles (21% x 23%); sem comunicado oficial ainda."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Cloudflare lança busca para agentes de IA no próprio domínio",
+    "motivo": "Confirmada no changelog oficial, mas publicada em 25/11 — fora da janela."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "AidenAI capta US$ 32 milhões para agentes corporativos",
+    "motivo": "Só apareceu em agregador; nenhuma fonte confirmou."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Anthropic migra a API do Claude para Rust e reduz latência",
+    "motivo": "Post oficial de 25/11 — fora da janela."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Claude Code 2.1.332 traz skills vindas de servidores MCP",
+    "motivo": "Versão oficial de 25/11 — fora da janela."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "Agentes de código geram dezenas de versões piratas de GTA 6 para PC",
+    "motivo": "Número de versões e prazo só numa fonte; não consegui confirmar."
+   }
+  ]
+ },
+ {
   "data": "2026-11-29",
   "geradoEm": "2026-11-29T09:35:00-03:00",
   "manchete": "Black Friday bate recorde de vendas online nos EUA, com a IA cada vez mais no caminho da compra",
