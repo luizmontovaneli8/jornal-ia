@@ -1,5 +1,218 @@
 [
  {
+  "data": "2026-12-01",
+  "geradoEm": "2026-12-01T06:30:00-03:00",
+  "manchete": "Anthropic e OpenAI pisam no freio: as duas propõem limites para a corrida da IA",
+  "resumoDia": "Dia dominado por segurança em IA: a Anthropic adia o treino do próximo modelo e a OpenAI propõe limites para a superinteligência; no código, o Cursor vira Grok Build. O nicho Vibecoding ficou com só 1 notícia confirmada, mesmo com a busca ampliada para 72h.",
+  "noticias": [
+   {
+    "secao": "Claude",
+    "destaque": true,
+    "titulo": "Anthropic adia treino do próximo modelo e cria 'quarentena' de 14 dias",
+    "resumo": "Em um ensaio, o CEO Dario Amodei anunciou que a Anthropic vai adiar por cerca de seis semanas o pré-treino (a fase inicial de 'ensinar' o modelo) do seu próximo Claude de ponta, para reforçar segurança. Modelos novos também vão esperar 14 dias antes de serem usados para ajudar a criar modelos futuros. Ele ainda defende uma lei que valha para todas as empresas de IA de ponta.",
+    "porQue": "O próximo Claude deve demorar um pouco mais; quem planeja conteúdo ou ferramentas em cima de lançamentos da Anthropic deve ajustar o calendário.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Reuters (via CTV News)",
+    "url": "https://www.ctvnews.ca/business/article/anthropic-ceo-amodei-outlines-plan-to-put-speed-limit-on-ai-improving-itself/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "TechCrunch",
+    "url2": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Claude ainda não lançado acha ataque teórico à criptografia pós-quântica",
+    "resumo": "A Anthropic disse que modelos do Claude ainda não lançados encontraram um novo método teórico contra os problemas matemáticos que sustentam a criptografia 'em rede' (lattice), pensada para resistir a computadores quânticos. A empresa e pesquisadores afirmam que não há risco prático hoje: sistemas atuais, como RSA e Bitcoin, não são afetados.",
+    "porQue": "É um sinal forte da capacidade dos próximos Claudes em pesquisa técnica — ótimo gancho de vídeo, sem motivo para pânico com senhas ou pagamentos.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "CBS News / AP",
+    "url": "https://www.cbsnews.com/news/anthropic-claude-theoretical-encryption-crack-internet-security/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "CoinDesk",
+    "url2": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Chat e Cowork unificados viram padrão no plano Team a partir de hoje",
+    "resumo": "Nas organizações do plano Team, a experiência que junta o chat e o Cowork (o modo em que o Claude executa tarefas) passa a vir ligada por padrão em 1º de dezembro, a menos que o dono da conta mantenha desligada. A versão separada será aposentada em 1º de fevereiro de 2027.",
+    "porQue": "Se sua agência usa o Claude Team, a interface da equipe muda hoje; vale avisar o time ou decidir nas configurações.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Central de Ajuda do Claude",
+    "url": "https://support.claude.com/en/articles/18342806",
+    "dataPublicacao": "2026-12-01"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Novos Projetos do Claude chegam em beta para Team e Enterprise",
+    "resumo": "A nova versão dos Projetos permite dar ao Claude uma sequência de trabalhos relacionados dentro de uma mesma conversa. O recurso é ativado pelo dono da organização; em contas Team elegíveis, passa a vir ligado por padrão a partir de 9 de dezembro, salvo se o dono escolher mantê-lo desativado.",
+    "porQue": "Ajuda a organizar clientes ou campanhas como projetos contínuos dentro do Claude, sem repetir contexto a cada conversa.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Notas de versão do Claude",
+    "url": "https://support.claude.com/en/articles/12138966",
+    "dataPublicacao": "2026-11-30"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Claude Code 2.1.333: revisão de código segue regras do repositório",
+    "resumo": "Na nova versão, o comando /code-review passa a seguir o arquivo REVIEW.md do repositório (um guia com as regras de revisão do projeto). Também dá para parar um agente específico de um fluxo enquanto os outros continuam rodando.",
+    "porQue": "Para quem cria sites e apps com Claude Code, dá mais controle sobre revisões e tarefas paralelas.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Changelog do Claude Code",
+    "url": "https://code.claude.com/docs/en/changelog.md",
+    "dataPublicacao": "2026-11-30"
+   },
+   {
+    "secao": "IA",
+    "destaque": true,
+    "titulo": "OpenAI propõe limites para a superinteligência e diz ter pausado treinos",
+    "resumo": "Sam Altman e Greg Brockman publicaram um texto propondo limites que evoluem com o tempo para o quão inteligente a IA pode ficar, exigindo provas de segurança antes de cada novo patamar. A OpenAI diz que pausou em setembro o treino e a avaliação dos seus modelos mais capazes. O TechCrunch observa que a proposta não traz mecanismo de fiscalização nem papel para governos.",
+    "porQue": "Com OpenAI e Anthropic falando em desacelerar, os grandes lançamentos podem ficar mais espaçados — bom momento para focar em dominar as ferramentas atuais.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "OpenAI",
+    "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "TechCrunch",
+    "url2": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Amazon lança rivais com IA do Word, Excel e PowerPoint",
+    "resumo": "A AWS anunciou o Quick Docs, o Quick Sheets e o Quick Slides, apps de documentos, planilhas e apresentações em que agentes de IA têm cursor próprio e podem comentar e sugerir alterações. O Docs entra em prévia em dezembro e os outros em janeiro de 2027; os arquivos abrem e salvam nos formatos do Office.",
+    "porQue": "Mais uma opção de escritório com IA embutida para produzir propostas, relatórios e apresentações de clientes.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Exame",
+    "url": "https://exame.com/inteligencia-artificial/amazon-aws-quick-docs-sheets-slides/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "CNBC (via CNBC Africa)",
+    "url2": "https://www.cnbcafrica.com/2026/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Google deixa você impedir que suas buscas treinem a IA",
+    "resumo": "Uma nova configuração permite manter o histórico de busca ligado e, ao mesmo tempo, impedir que a atividade futura no Google Search, Maps e Shopping seja usada para treinar modelos de IA generativa. Antes, a única forma de recusar era desligar o histórico. A opção chega a todos os países nos próximos meses.",
+    "porQue": "Dá para proteger dados próprios e de clientes sem perder a personalização da busca — dica prática para um vídeo rápido.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Blog do Google",
+    "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "Gizmodo",
+    "url2": "https://gizmodo.com/google-will-stop-holding-your-search-history-hostage-to-ai-training-2000846953"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": true,
+    "titulo": "Nielsen conclui compra da DoubleVerify, que sai da bolsa",
+    "resumo": "A Nielsen terminou a aquisição da DoubleVerify, empresa que verifica se anúncios digitais foram vistos por pessoas reais e em sites seguros para a marca, pagando US$ 13,60 por ação em dinheiro. A DoubleVerify fecha o capital, mas mantém nome e marca e segue operando de forma independente.",
+    "porQue": "Medição de audiência e verificação de anúncios ficam sob o mesmo dono, o que pode mudar relatórios e preços de mídia paga que sua agência usa.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "DoubleVerify (comunicado à SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001819928/000110465926132642/tm2630612d1_ex99-1.htm",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "TV Tech",
+    "url2": "https://www.tvtechnology.com/business/mergers-acquisitions/nielsen-closes-deal-to-buy-doubleverify"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Black Friday no Brasil: e-commerce fatura R$ 5,45 bi, mas tíquete cai",
+    "resumo": "Segundo a Confi/Neotrust, o e-commerce brasileiro faturou R$ 5,45 bilhões na sexta (27/11), alta de 3%, com 10,49 milhões de pedidos. O tíquete médio (valor médio por compra) caiu de R$ 549,83 para R$ 519,79. Beleza e Perfumaria cresceu 21,2%, enquanto Eletrônicos recuou 18,4%.",
+    "porQue": "Mais pedidos com valor menor: bom argumento para clientes de beleza e para rever estratégias de ticket em eletrônicos.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "CNN Brasil",
+    "url": "https://www.cnnbrasil.com.br/economia/money/negocios/black-friday-tem-leve-alta-no-faturamento-e-soma-r-545-bi-diz-pesquisa/",
+    "dataPublicacao": "2026-11-28",
+    "fonte2": "Times Brasil (CNBC)",
+    "url2": "https://timesbrasil.com.br/empresas-e-negocios/black-friday-neotrust-aponta-r-545-bilhoes-em-vendas-no-e-commerce/"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Megaport vai comprar a Aryaka, de rede e segurança na nuvem",
+    "resumo": "A australiana Megaport fechou acordo para comprar a Aryaka Networks, que vende rede e segurança integradas como serviço (SASE). A conclusão está prevista para dezembro; o valor não foi divulgado.",
+    "porQue": "Impacto indireto: mostra a consolidação de serviços de infraestrutura que sustentam as ferramentas online que você usa.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Comunicado (Business Wire via UNI India)",
+    "url": "https://www.uniindia.com/business-wire-india/megaport-to-acquire-aryaka-networks-extending-its-platform-further-into-the-enterprise-edge-102919/262607",
+    "dataPublicacao": "2026-12-01"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": true,
+    "titulo": "Cursor agora se chama Grok Build, após compra pela SpaceX",
+    "resumo": "A SpaceX, dona do Cursor desde agosto, rebatizou o editor de código com IA como Grok Build. A janela de agentes foi reescrita e, segundo a empresa, ficou de 3 a 10 vezes mais rápida; a partir de 7 de dezembro, quem chama o assistente no Slack, GitHub, Linear e Jira deve usar @Build no lugar de @Cursor.",
+    "porQue": "Se você ou sua equipe usam o Cursor, prepare-se para a mudança de nome e de comandos — e é pauta quente para o canal.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Engadget",
+    "url": "https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "Analytics India Magazine",
+    "url2": "https://analyticsindiamag.com/ai-news/goodbye-cursor-spacex-rebrands-ai-coding-tool-as-grok-build"
+   }
+  ],
+  "descartadas": [
+   {
+    "secao": "IA",
+    "titulo": "OpenAI tem dificuldade para fechar rodada de US$ 20 bilhões",
+    "motivo": "Baseado em 'fontes' do Financial Times; a Reuters não conseguiu verificar."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Black Friday nos EUA bate recorde de US$ 13,1 bilhões",
+    "motivo": "Já publicada na edição de 29/11."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Salesforce: Black Friday global de US$ 82,7 bilhões",
+    "motivo": "Só uma fonte (AP); a página oficial da Salesforce ainda não mostra o número."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Aries Global capta US$ 500 milhões da General Catalyst",
+    "motivo": "Só um site publicou; sem comunicado oficial."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Bending Spoons compra o Mailchimp",
+    "motivo": "Fora da janela (cerca de 24/11) e sem fonte confiável confirmada."
+   },
+   {
+    "secao": "IA",
+    "titulo": "IA presente na jornada de compra de 78% dos jovens brasileiros (HSR)",
+    "motivo": "Uma única fonte, sem amostra nem pesquisa oficial divulgada."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Apple corta limites de uso da Siri com IA para usuários grátis",
+    "motivo": "Não foi possível confirmar em duas fontes confiáveis dentro da janela."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Modelo da OpenAI resolve mistério histórico de 1808",
+    "motivo": "Página da fonte não abriu; sem segunda confirmação."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "Cursor lança hospedagem própria de apps para competir com Lovable e Replit",
+    "motivo": "Publicada em 06/11, fora da janela."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "CIO do Tesouro dos EUA cria clone de Civilization com vibe coding",
+    "motivo": "De 25/11 (fora da janela) e feito com Claude."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Claude Code 2.1.332 traz skills vindas de servidores MCP",
+    "motivo": "De 25/11, fora da janela e já descartada antes."
+   }
+  ]
+ },
+ {
   "data": "2026-11-30",
   "geradoEm": "2026-11-30T06:30:00-03:00",
   "manchete": "Shopify diz que vendas feitas por agentes de IA triplicaram nesta Black Friday",
