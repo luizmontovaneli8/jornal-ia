@@ -24,7 +24,7 @@ jobs:
           n = len(ed.get("noticias", []))
           msg = {
               "topic": os.environ["NTFY_TOPIC"],
-              "title": f"Radar.ia — edição {d[2]}/{d[1]}",
+              "title": f"Radar.ia • {d[2]}/{d[1]}",
               "message": f"Confira as notícias de hoje, MAGNATA! 💰\n{n} notícias fresquinhas e checadas te esperando.",
               "click": "https://radar-ia-jade-alpha.vercel.app/",
               "icon": "https://raw.githubusercontent.com/luizmontovaneli8/jornal-ia/main/icon-192.png",
