@@ -1,5 +1,250 @@
 [
  {
+  "data": "2026-12-02",
+  "geradoEm": "2026-12-02T06:34:12-03:00",
+  "manchete": "Claude chega ao Apple Watch e Google mostra os cliques vindos da busca com IA",
+  "resumoDia": "Dia de re:Invent: AWS relança o Amplify, leva os agentes do Claude para a Bedrock e apresenta o modelo aberto Ergo, enquanto o Google abre no Search Console os cliques do AI Mode. Vibecoding fechou com 3 notícias e Claude, IA e SaaS com 4 a 5.",
+  "noticias": [
+   {
+    "secao": "Claude",
+    "destaque": true,
+    "titulo": "Claude chega ao Apple Watch com conversa por voz",
+    "resumo": "A Anthropic lançou um app do Claude para o Apple Watch: você fala com o assistente direto do pulso, inicia conversas novas ou continua as antigas. Funciona em todos os planos, inclusive o gratuito, e pede watchOS 26 e o app do Claude atualizado no iPhone pareado. Nos planos Enterprise ele vem desligado por padrão.",
+    "porQue": "Dá para tirar dúvidas, ditar ideias de roteiro ou checar algo rápido sem pegar o celular — e é um ótimo tema de vídeo curto para o canal.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Notas de versão do Claude (support.claude.com)",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "TechCrunch",
+    "url2": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Agentes gerenciados do Claude chegam à Amazon Bedrock",
+    "resumo": "O Claude Managed Agents, serviço que roda agentes do Claude capazes de planejar, escrever código e usar ferramentas em tarefas longas, entrou em beta na Amazon Bedrock, a plataforma de IA da AWS. A própria AWS opera e cobra o serviço, e o acesso é controlado pelas permissões da conta AWS. Segundo a AWS, não há cobrança extra: paga-se só pelo modelo e pelos recursos usados.",
+    "porQue": "Clientes maiores que já usam AWS podem adotar agentes do Claude sem contratar outro fornecedor — argumento útil para vender automações.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Claude Platform – notas de versão",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "AWS What's New",
+    "url2": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Sonnet 4.5 é aposentado na API e Opus 4.8 perde o modo rápido",
+    "resumo": "Desde 30/11, chamadas na API para o Claude Sonnet 4.5 retornam erro; a Anthropic recomenda migrar para o Sonnet 5.5. O 'fast mode' (modo de resposta mais rápida) também deixou de funcionar no Opus 4.8, que segue disponível na velocidade normal — quem quiser o modo rápido precisa usar o Opus 5.5.",
+    "porQue": "Se alguma automação, chatbot ou integração da agência usa esses modelos pela API, ela pode ter parado de funcionar — vale revisar hoje.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Claude Platform – notas de versão",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview",
+    "dataPublicacao": "2026-11-30"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Resumo mensal do Claude passa a estimar seu tempo de uso",
+    "resumo": "O resumo mensal da página Reflect, nas configurações do Claude, agora mostra uma estimativa de quanto tempo você passou usando o assistente. A contagem vale para os dias a partir de 22 de novembro de 2026.",
+    "porQue": "Ajuda a medir quanto do seu trabalho já passa pelo Claude — dado bom para precificar serviços e para conteúdo sobre produtividade.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Notas de versão do Claude (support.claude.com)",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes",
+    "dataPublicacao": "2026-12-01"
+   },
+   {
+    "secao": "IA",
+    "destaque": true,
+    "titulo": "Search Console passa a mostrar cliques vindos do AI Mode e AI Overviews",
+    "resumo": "O Google liberou, para sites do mundo todo, dados de cliques e taxa de cliques (CTR) vindos dos recursos de IA da busca, como AI Overviews e AI Mode, ao lado das impressões. A empresa também juntou as 'Fontes preferidas' da busca e o 'Seguir' do Discover num recurso só, chamado Favoritos, e expandiu os perfis de busca para criadores e publishers no mundo inteiro.",
+    "porQue": "Finalmente dá para medir quanto tráfego dos clientes vem das respostas de IA do Google e ajustar a estratégia de SEO com dados reais.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Blog do Google",
+    "url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "Unite.AI",
+    "url2": "https://www.unite.ai/google-adds-favorites-and-ai-search-analytics-for-publishers/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Amazon lança Ergo, seu primeiro modelo de IA aberto",
+    "resumo": "A Amazon apresentou o Ergo, modelo de IA de 'pesos abertos' (pode ser baixado e rodado nos servidores da própria empresa) com 1,1 trilhão de parâmetros, voltado a agentes e tarefas longas, como programação. Ele também está disponível na Amazon Bedrock, e a Amazon o vende como opção mais rápida ou mais barata que modelos fechados.",
+    "porQue": "Mais concorrência entre modelos tende a baratear o custo das automações com IA que a agência oferece.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "ForkLog",
+    "url2": "https://forklog.com/en/amazon-unveils-ergo-a-1-1-trillion-parameter-open-weight-ai-model/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Meta começa a vender o Muse Charm, gadget de IA de US$ 299",
+    "resumo": "A Meta abriu as vendas do Muse Charm, um aparelhinho do tamanho de um cronômetro para conversar com o Muse, o assistente de IA da empresa, sem tirar o celular do bolso. Custa US$ 299 e pode ser pedido inclusive falando com o próprio assistente.",
+    "porQue": "Mostra a corrida por novos aparelhos de IA — no futuro, parte das buscas e compras dos seus clientes pode passar por eles.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "Startup Fortune",
+    "url2": "https://startupfortune.com/meta-puts-299-muse-charm-ai-keychain-on-sale-with-a-year-of-verizon-5g/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Character.AI falida quer vender dados de 21 milhões de contas",
+    "resumo": "Em processo de falência, a Character.AI pretende leiloar sua plataforma com conversas, IPs e dados de localização de mais de 21 milhões de contas nos EUA; a única oferta divulgada é de US$ 10 milhões. Procuradores-gerais de 42 estados tentam barrar a venda.",
+    "porQue": "Alerta sobre o que acontece com os dados colocados em ferramentas de IA — vale cuidado com informações de clientes.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "Dealroom",
+    "url2": "https://dealroom.co/news/177709-bankrupt-character-ai-moves-to-sell-21m-users-chats-for-10m/"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": true,
+    "titulo": "Brasileira Agent.Shop capta R$ 11 milhões para vender com agentes de IA",
+    "resumo": "A Agent.Shop, que cria agentes de IA para marcas venderem e atenderem por WhatsApp, Instagram e sites (o chamado 'agentic commerce'), recebeu cerca de R$ 11 milhões numa rodada liderada pela Caravela Capital, com participação do fundo BB Ventures 2. O dinheiro vai para a expansão internacional.",
+    "porQue": "Vender e atender pelo WhatsApp com agentes de IA já é negócio validado no Brasil — serviço que a agência pode oferecer aos clientes.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Startups",
+    "url": "https://startups.com.br/negocios/agent-shop-capta-us-2m-para-levar-agentic-commerce-ao-exterior/",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "Business Moment",
+    "url2": "https://businessmoment.com.br/agent-shop-capta-r11-milhoes-para-acelerar-expansao-internacional-e-liderar-avanco-do-agentic-commerce/"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Kernel recebe US$ 60 milhões para dar navegador aos agentes de IA",
+    "resumo": "A Kernel, que oferece navegadores na nuvem para agentes de IA usarem sites, fazerem login e pagamentos, levantou US$ 60 milhões numa rodada Série B liderada pela Lightspeed, com avaliação de US$ 600 milhões. A empresa diz ter mais de 4 mil clientes, como Vercel e Framer.",
+    "porQue": "Agentes que navegam e compram sozinhos vão mudar como sites e lojas precisam ser preparados.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Blog da Kernel",
+    "url": "https://www.kernel.sh/blog/series-b-announcement",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "The Next Web",
+    "url2": "https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Eon capta US$ 250 milhões e passa a valer US$ 7 bilhões",
+    "resumo": "A Eon, que começou com backup na nuvem, recebeu US$ 250 milhões numa rodada Série E liderada pela Georgian. Seu produto mais novo cria uma cópia simulada da empresa para testar agentes de IA antes de soltá-los nos sistemas reais e permite desfazer estragos.",
+    "porQue": "Mostra que 'segurança para agentes de IA' virou mercado bilionário — tendência para acompanhar ao vender automações.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "The Next Web",
+    "url": "https://thenextweb.com/news/eon-250m-series-e-7bn-valuation-ai-agents-rewind",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "Unite.AI",
+    "url2": "https://www.unite.ai/eon-raises-250m-in-series-e-funding-at-7b-post-money-valuation/"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "MongoDB cresce 24% no trimestre e eleva previsão do ano",
+    "resumo": "A MongoDB, de banco de dados na nuvem, faturou US$ 781,7 milhões no trimestre encerrado em outubro, alta de 24%, puxada pelo Atlas, sua versão na nuvem. A empresa elevou a previsão de receita do ano fiscal e citou o avanço de projetos com IA.",
+    "porQue": "Sinal de que empresas estão de fato colocando IA em produção — bom termômetro para a demanda por projetos com IA.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "MongoDB (relações com investidores)",
+    "url": "https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-third-quarter-fiscal-2027-financial",
+    "dataPublicacao": "2026-12-01"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Okta fatura US$ 834 milhões, mas prevê crescimento menor",
+    "resumo": "A Okta, de login e segurança de identidade, teve receita de US$ 834 milhões no trimestre, alta de 12%. A previsão para o próximo trimestre aponta crescimento de 10% a 11%, e o CEO disse que todo o setor de TI está ficando 'agêntico', com agentes de IA precisando de identidade própria.",
+    "porQue": "Controlar o que cada agente de IA pode acessar vai virar preocupação também nas automações de clientes menores.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Okta (comunicado via Yahoo Finance)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-announces-third-quarter-fiscal-210100811.html",
+    "dataPublicacao": "2026-12-01"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": true,
+    "titulo": "AWS relança o Amplify para colocar apps no ar em menos de 1 minuto",
+    "resumo": "A AWS reformulou o Amplify, que agora junta hospedagem, banco de dados PostgreSQL, login de usuários e uma API de dados num só serviço, com suporte a Next.js, SvelteKit e Astro. Há um plano gratuito com até 25 apps e 2 backends, e cada ambiente de testes ganha seu próprio banco.",
+    "porQue": "Mais um lugar barato para publicar sites e apps feitos com IA para clientes, concorrendo com Vercel, Lovable e Replit.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "AWS What's New",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "LAVX News",
+    "url2": "https://news.lavx.hu/article/aws-launches-new-amplify-and-shared-kiro-crew-for-teams-at-re-invent-2026"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": false,
+    "titulo": "Google muda regras do Antigravity e para de banir a conta Google inteira",
+    "resumo": "Depois de um caso viral de desenvolvedor banido, o Google atualizou os termos do Antigravity, seu editor de código com agentes de IA: quem violar as regras perde só o acesso ao Antigravity, com direito a recurso, sem afetar a conta Google. Também passou a permitir usar a ferramenta em interfaces de terceiros e como subagente, mas segue proibido revender ou compartilhar o acesso.",
+    "porQue": "Se você testa o Antigravity, o risco de perder Gmail e YouTube por causa dele acabou — vale conferir o que continua proibido.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "9to5Google",
+    "url": "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "Wisevoter",
+    "url2": "https://wisevoter.com/world/2026/12/01/google-updates-antigravity-terms-account-bans"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": false,
+    "titulo": "Kiro, da AWS, ganha 'crew' compartilhada para times de programação",
+    "resumo": "A AWS lançou o Shared Kiro Crew, em que uma equipe inteira trabalha com o mesmo conjunto de agentes de código do Kiro, compartilhando memória, habilidades e tarefas agendadas. Assim, uma correção feita por um desenvolvedor pode virar uma habilidade que todo o time reutiliza.",
+    "porQue": "Mostra o caminho do vibecoding em equipe: o que um aprende com a IA vira padrão para todos — ideia aplicável ao time da agência.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "UC Today",
+    "url": "https://uctoday.com/aws-brings-ai-agents-to-quick-workspaces-and-kiro",
+    "dataPublicacao": "2026-11-30",
+    "fonte2": "CIOL",
+    "url2": "https://www.ciol.com/news/aws-reinvents-software-engineering-with-shared-ai-workspaces-and-advanced-bug-detection-12858019"
+   }
+  ],
+  "descartadas": [
+   {
+    "secao": "Claude",
+    "titulo": "Claude vai rodar nos data centers dos próprios clientes via AWS AI Factories",
+    "motivo": "Só a reportagem do TechCrunch; não achamos comunicado oficial da AWS ou da Anthropic, e os demais sites apenas repetem o TechCrunch."
+   },
+   {
+    "secao": "IA",
+    "titulo": "ChatGPT junta os modos Chat e Work com limite de uso único",
+    "motivo": "Anunciado em 24/11 (fora da janela) apenas num post no X de um executivo da OpenAI."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Nvidia anuncia a família Nemotron 4 de modelos abertos",
+    "motivo": "O principal modelo só sai em 2027 e as fontes divergem sobre o que já está disponível."
+   },
+   {
+    "secao": "IA",
+    "titulo": "OpenAI estende prazo de rodada de US$ 20 bilhões",
+    "motivo": "Baseado em fontes anônimas do Financial Times; sem confirmação oficial."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "Grok Build (ex-Cursor) lança novos planos de US$ 8 a US$ 200",
+    "motivo": "Preços vistos em uma única fonte; a troca de nome já foi publicada ontem."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "AWS Project C2 acha bugs com agentes e raciocínio automatizado",
+    "motivo": "Só uma fonte confiável e acesso restrito a poucos clientes."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "Replit Agent cria anúncios no Google Ads e faz compras",
+    "motivo": "Publicada em 12/11, fora da janela."
+   }
+  ]
+ },
+ {
   "data": "2026-12-01",
   "geradoEm": "2026-12-01T06:30:00-03:00",
   "manchete": "Anthropic e OpenAI pisam no freio: as duas propõem limites para a corrida da IA",
