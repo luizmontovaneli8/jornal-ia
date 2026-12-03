@@ -1,5 +1,148 @@
 [
  {
+  "data": "2026-12-03",
+  "geradoEm": "2026-12-03T06:15:00-03:00",
+  "manchete": "Claude passa a rodar dentro do data center das empresas, e ChatGPT libera o agente Dots no plano Plus",
+  "resumoDia": "A AWS liberou Claude (e modelos da OpenAI) para rodar em servidores dentro das próprias empresas, a OpenAI levou o agente Dots ao ChatGPT Plus e o Google lançou o Gemini 4 Live. Dia fraco em notícias checáveis: IA e Claude ficaram com 3 cada, SaaS e Vibecoding com só 1 cada — várias rodadas de investimento foram descartadas por terem uma única fonte.",
+  "noticias": [
+   {
+    "secao": "Claude",
+    "destaque": true,
+    "titulo": "Claude passa a rodar dentro do data center das próprias empresas",
+    "resumo": "A AWS anunciou no re:Invent que os modelos Claude podem rodar 'on-premises', ou seja, em servidores instalados no prédio do próprio cliente, pelo serviço AWS AI Factories com o Amazon Bedrock. É a primeira vez que o Claude sai da nuvem: a empresa entra com espaço e energia, e a Amazon fornece e gerencia o resto. Segundo a AWS, nem ela nem a Anthropic conseguem ver os pedidos e respostas.",
+    "porQue": "Abre a porta para bancos, governos e empresas com dados sensíveis usarem o Claude — clientes grandes que antes travavam projetos de IA por causa de privacidade.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "AWS — What's New",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "TechCrunch",
+    "url2": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Claude Code 2.1.335 instala conector do claude.ai direto pelo terminal",
+    "resumo": "A nova versão do Claude Code ganhou o comando 'claude mcp add --web', que adiciona um servidor MCP remoto (uma integração com outro app) como conector da sua conta claude.ai, nos planos pagos. Também chegaram autocompletar nos comandos /model e /effort, clique em caminhos de arquivo para abri-los ao lado do chat e regras de segurança mais rígidas para o controle do computador no Mac. A versão corrige 76 bugs.",
+    "porQue": "Fica mais fácil plugar suas ferramentas (CRM, planilhas, apps de agência) uma vez e usar tanto no Claude Code quanto no Claude do navegador.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Changelog oficial do Claude Code",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "dataPublicacao": "2026-12-03"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Claude Code 2.1.334 traz tarefas agendadas na nuvem",
+    "resumo": "Na versão 2.1.334, as tarefas agendadas que rodam na nuvem podem ser executadas uma única vez ou em horários fixos repetidos (o chamado cron). O resumo automático da conversa (auto-compact) passou a acontecer perto de 400 mil tokens na maioria dos modelos com janela de 1 milhão, e o /code-review agora aceita um arquivo REVIEW.md por pasta. A versão corrige 201 bugs.",
+    "porQue": "Permite deixar rotinas como relatórios ou checagens de site rodando sozinhas no horário certo, sem o computador ligado.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Changelog oficial do Claude Code",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "dataPublicacao": "2026-12-01"
+   },
+   {
+    "secao": "IA",
+    "destaque": true,
+    "titulo": "ChatGPT libera o agente Dots no plano Plus, inclusive na Europa",
+    "resumo": "O Dots, agente da OpenAI que trabalha sozinho num computador virtual e lembra suas preferências, agora está no ChatGPT Plus e foi liberado também na União Europeia, Reino Unido e Suíça. Ele ganhou uma tela para acompanhar e parar tarefas, login em sites via gerenciador de senhas 1Password e compras pelo ChatGPT Wallet (só para assinantes Plus dos EUA). Em breve, cada Dot terá um e-mail próprio.",
+    "porQue": "Um agente que agenda, pesquisa preços e monitora páginas por US$ 20 por mês vira assistente barato para tarefas repetitivas da agência — e é assunto quente para vídeo.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "9to5Google",
+    "url2": "https://9to5google.com/2026/12/02/openai-expands-chatgpt-dots-to-europe-as-new-capabilities-arrive/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Google lança Gemini 4 Live, com voz que responde em 0,39 segundo",
+    "resumo": "O Google apresentou o Gemini 4 Live, modelo de conversa por voz que começa a responder mais de três vezes mais rápido que a versão anterior, e o Gemini 4 Live Translate, tradutor em tempo real para mais de 70 idiomas. O modelo já roda no app Gemini, com novas vozes com sotaque regional no Brasil, e no modo de voz do Antigravity, a ferramenta de programação do Google. A tradução chega ao Google Tradutor com fones e ao Google Meet para assinantes.",
+    "porQue": "Tradução simultânea no Meet e voz mais natural ajudam em reuniões com clientes de fora e em conteúdo para públicos de outros idiomas.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "9to5Google",
+    "url": "https://9to5google.com/2026/12/02/gemini-4-live/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "PPC Land",
+    "url2": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Modelos da OpenAI também chegam aos data centers das empresas via AWS",
+    "resumo": "No mesmo anúncio do Claude, a AWS informou que o AI Factories também passa a oferecer modelos da OpenAI rodando dentro do data center do cliente, pelo Amazon Bedrock. A AWS não listou quais versões estão incluídas e diz que a disponibilidade varia por país.",
+    "porQue": "Mostra que IA 'instalada na casa do cliente' virou tendência — argumento útil para vender projetos de IA a empresas cautelosas com dados.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "AWS — What's New",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+    "dataPublicacao": "2026-12-02"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": true,
+    "titulo": "Salesforce cresce 13% no trimestre, mas previsão fraca derruba a ação",
+    "resumo": "A Salesforce faturou US$ 11,6 bilhões no trimestre encerrado em outubro, alta de 13% em um ano, com ajuda da compra da Informatica. Mas a previsão para o próximo trimestre (alta de 8% a 10%) ficou abaixo do esperado e a ação caiu mais de 10% no pregão após o fechamento. O Slackbot passou de 2 milhões de usuários ativos por mês.",
+    "porQue": "Mesmo o maior CRM do mundo sente o mercado mais lento — sinal para negociar bem renovações e preços de ferramentas SaaS da agência.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Salesforce (comunicado oficial)",
+    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "SiliconANGLE",
+    "url2": "https://siliconangle.com/2026/12/02/salesforces-stock-nosedives-as-soft-guidance-undermines-a-stellar-quarter/"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": true,
+    "titulo": "OpenAI volta atrás e mantém seus modelos no Grok Build, o ex-Cursor",
+    "resumo": "A OpenAI fechou um novo acordo com a SpaceX e desistiu de cortar o acesso do Grok Build (o antigo Cursor, comprado pela SpaceX) aos seus modelos. Além de manter os modelos, o acordo amplia o acesso aos modelos Astra e traz proteções mais fortes contra uso indevido das respostas.",
+    "porQue": "Quem usa o ex-Cursor para criar sites e apps continua podendo escolher os modelos da OpenAI, sem precisar trocar de ferramenta.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "Unite.AI",
+    "url2": "https://www.unite.ai/openai-reaches-spacex-agreement-to-keep-models-in-grok-build/"
+   }
+  ],
+  "descartadas": [
+   {
+    "secao": "IA",
+    "titulo": "Discovery Loop, de Jeff Dean, capta US$ 1,2 bilhão em rodada semente",
+    "motivo": "Só o TechCrunch confirma; os demais sites apenas reescrevem a mesma reportagem e o post oficial do fundo Radical não cita o valor."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "Ora capta US$ 75 milhões para preparar sites para agentes de IA",
+    "motivo": "Única fonte real é o TechCrunch; os outros sites só repetem a matéria."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Jio e Accenture criam empresa de IA de US$ 480 milhões para EUA e Europa",
+    "motivo": "Confirmado só no TechCrunch; não conseguimos abrir comunicado oficial nem segunda fonte independente."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Perplexity barra ataque de um 'hacker' de IA autônomo",
+    "motivo": "Só o TechCrunch foi aberto; o relatório oficial da Perplexity não pôde ser acessado."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "94% do investimento em startups brasileiras de IA vai para empresas 'AI-native', diz Headline",
+    "motivo": "Uma única fonte (TI Inside), fora da lista de veículos aceitos; sem acesso ao relatório original."
+   },
+   {
+    "secao": "IA",
+    "titulo": "OpenAI lança GPT-6.2 Cyber e US$ 25 milhões em créditos da AWS",
+    "motivo": "Página oficial da OpenAI não pôde ser aberta e só achamos um resumo de agregador."
+   },
+   {
+    "secao": "Vibecoding",
+    "titulo": "GitHub refaz a revisão de código do Copilot com novo nível Max",
+    "motivo": "Publicado em 30/11 e o blog do GitHub não pôde ser aberto para conferir os detalhes."
+   }
+  ]
+ },
+ {
   "data": "2026-12-02",
   "geradoEm": "2026-12-02T06:34:12-03:00",
   "manchete": "Claude chega ao Apple Watch e Google mostra os cliques vindos da busca com IA",
