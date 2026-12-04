@@ -1,5 +1,221 @@
 [
  {
+  "data": "2026-12-04",
+  "geradoEm": "2026-12-04T06:04:28-03:00",
+  "manchete": "Instagram e Facebook passam a punir IA realista sem rótulo, e Muse da Meta chega ao Brasil",
+  "resumoDia": "A Meta mudou as regras para conteúdo feito com IA e trouxe seu agente Muse ao Brasil via WhatsApp, enquanto Salesforce e OpenAI levaram marketing e vendas para dentro do ChatGPT. Todos os nichos fecharam com pelo menos 3 notícias confirmadas (Claude 3, IA 4, SaaS 4, Vibecoding 3).",
+  "noticias": [
+   {
+    "secao": "Claude",
+    "destaque": true,
+    "titulo": "Anthropic, OpenAI, Google e Apple pedem pressa na troca da criptografia",
+    "resumo": "Oito gigantes (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI e Oracle) assinaram uma declaração conjunta apoiando o alerta do governo dos EUA para migrar já para a criptografia pós-quântica — os novos padrões de proteção de dados do NIST, feitos para resistir a computadores quânticos. A NSA citou descobertas recentes feitas com IA que afetaram padrões antigos de criptografia. O governo americano diz que não vê ameaça imediata, mas pede prioridade na troca.",
+    "porQue": "Sinal de que a segurança de sites, logins e dados de clientes vai entrar na pauta de toda empresa em 2027 — vale perguntar aos seus fornecedores de hospedagem e SaaS se já estão migrando.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "OpenAI (declaração conjunta)",
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "Al Jazeera",
+    "url2": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Anthropic vai abrir laboratório de IA aplicada na Índia",
+    "resumo": "A Anthropic anunciou que vai montar na Índia um laboratório de 'IA aplicada': uma equipe pequena de engenheiros locais trabalhando com governo, instituições de pesquisa e ONGs em saúde, agricultura, educação, cibersegurança e serviços ao cidadão. A previsão é começar a funcionar no início de 2027. O anúncio foi feito por Tino Cuéllar, chefe de assuntos globais da empresa, em visita a Bengaluru e Nova Délhi.",
+    "porQue": "Mostra a Anthropic apostando em mercados emergentes — tendência que pode trazer mais suporte a idiomas locais e parcerias parecidas na América Latina.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "The Next Web",
+    "url": "https://thenextweb.com/news/anthropic-india-applied-ai-lab-2027",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "People Matters",
+    "url2": "https://www.peoplematters.in/news/ai-and-emerging-tech/anthropic-plans-setting-up-an-applied-frontier-ai-lab-in-india-by-early-2027-53734"
+   },
+   {
+    "secao": "Claude",
+    "destaque": false,
+    "titulo": "Claude Code 2.1.336 dá mais controle a empresas e busca no /help",
+    "resumo": "A nova versão do Claude Code (a ferramenta de programação da Anthropic que roda no terminal) deixa empresas gerenciadas pelo Enterprise Admin Console aplicarem hooks (automações disparadas em certos momentos) e barra de status para todo o time. Também ganhou busca nas listas de comandos do /help, nomes de arquivo clicáveis no terminal do app desktop e o /model passou a esconder modelos aposentados. No VS Code, chegaram botões como 'Tentar de novo' na tela de login.",
+    "porQue": "Se sua agência usa Claude Code em equipe, fica mais fácil padronizar as configurações de todo mundo de uma vez só.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Changelog oficial do Claude Code",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "dataPublicacao": "2026-12-03"
+   },
+   {
+    "secao": "IA",
+    "destaque": true,
+    "titulo": "Instagram e Facebook vão derrubar alcance de IA realista sem rótulo",
+    "resumo": "Desde 2 de dezembro, posts com imagens, vídeos ou áudios realistas feitos com IA e sem o rótulo de IA deixam de ser recomendados para quem não segue a conta. Quem repetir pode perder a recomendação do perfil inteiro; para recuperar, basta adicionar o rótulo ou pedir revisão. Conteúdo claramente estilizado (desenho, animação) e pequenas edições com IA não precisam de rótulo, e a Meta diz que o rótulo em si não reduz o alcance.",
+    "porQue": "Impacto direto em clientes e no seu próprio conteúdo: criativos realistas gerados por IA precisam ir marcados, ou o post some do Explorar e do Reels para novos públicos.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Engadget",
+    "url": "https://www.engadget.com/2333080/meta-will-start-penalizing-accounts-that-dont-label-realistic-ai-content/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "The Next Web",
+    "url2": "https://thenextweb.com/news/instagram-ai-label-realistic-images-recommendations"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Muse, o agente de IA da Meta, chega ao Brasil e roda no WhatsApp",
+    "resumo": "A Meta lançou no Brasil o Muse, um 'agente' de IA que executa tarefas sozinho: compara preços entre lojas, acompanha pedidos, consulta voos e compra ingressos, pedindo aprovação antes de comprar ou mandar e-mail. Funciona em português pelo WhatsApp, apps de Android e iPhone e no site muse.ai, com mais de 20 parceiros conectados. O uso básico é gratuito, há planos pagos e é só para maiores de 18 anos.",
+    "porQue": "Consumidores brasileiros vão começar a pesquisar e comprar via agente dentro do WhatsApp — e-commerces de clientes precisam estar bem descritos para serem 'achados' pela IA.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Meta (sala de imprensa Brasil)",
+    "url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "Exame",
+    "url2": "https://exame.com/inteligencia-artificial/agente-pessoal-de-ia-da-meta-muse-chega-ao-brasil/"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Business Insider corta 25% da equipe e culpa respostas de IA",
+    "resumo": "O Business Insider vai demitir cerca de 25% dos funcionários. Em memorando, o CEO Christian Baesler disse que buscadores e redes sociais mandam tráfego cada vez menos confiável e que a IA já responde direto muitas perguntas. O site vai apostar em assinatura premium e em 'franquias' lideradas por jornalistas conhecidos.",
+    "porQue": "Mais um sinal de que depender só de tráfego orgânico do Google é arriscado: marca pessoal forte e audiência própria (YouTube, newsletter) valem cada vez mais.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Reuters (via GV Wire)",
+    "url": "https://gvwire.com/2026/12/02/business-insider-to-cut-around-25-of-staff-as-ai-upends-web-traffic/",
+    "dataPublicacao": "2026-12-02",
+    "fonte2": "Editor & Publisher",
+    "url2": "https://www.editorandpublisher.com/stories/business-insider-cuts-25-of-staff-as-it-restructures-around-subscriptions-and-journalist-led,264779"
+   },
+   {
+    "secao": "IA",
+    "destaque": false,
+    "titulo": "Brasileira Fly Media capta US$ 10 milhões com personagens feitos por IA",
+    "resumo": "A Fly Media, dos fundadores do NG.CASH e do canal Neagle, levantou US$ 10 milhões numa rodada liderada pela LiveMode, dona da CazéTV. A empresa usa IA para criar personagens animados (como o Ney Ney, versão do Neymar Jr.) e ganha dinheiro com publicidade, licenciamento e produtos. Com o dinheiro, vai levar a sede para Miami.",
+    "porQue": "Prova de que personagens criados com IA já viram negócio de mídia de verdade — um caminho para criadores de conteúdo pensarem em propriedade intelectual própria.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Startups",
+    "url": "https://startups.com.br/negocios/fly-media-dos-fundadores-do-ng-cash-capta-us-10m/",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "LatamList",
+    "url2": "https://latamlist.com/fly-media-raises-10m-to-expand-in-the-us/"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": true,
+    "titulo": "Salesforce e OpenAI levam marketing e vendas para dentro do ChatGPT",
+    "resumo": "OpenAI e Salesforce ampliaram a parceria: o plugin da Salesforce no ChatGPT (em beta) ganhou tarefas de marketing, vendas e receita, como preparar campanhas do Marketing Cloud para revisão, analisar riscos do funil e montar propostas. Os agentes 'dots' da OpenAI podem receber trabalho pelo ChatGPT ou pelo Slack, e anunciantes poderão usar o Data 360 da Salesforce para medir conversões vindas dos anúncios do ChatGPT.",
+    "porQue": "O CRM começa a ser operado conversando com a IA — e a medição de ChatGPT Ads via Salesforce indica que esse canal de mídia está chegando para valer.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "OpenAI",
+    "url": "https://openai.com/index/expanding-our-salesforce-partnership/",
+    "dataPublicacao": "2026-12-02"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Shopify: lojistas vendem US$ 18,1 bi na Black Friday e Cyber Monday",
+    "resumo": "No balanço final do fim de semana de Black Friday e Cyber Monday, lojistas da Shopify venderam cerca de US$ 18,1 bilhões, 24% a mais que em 2025. Os pedidos vindos de canais de IA (como chatbots) cresceram cerca de 6,6 vezes e o tráfego vindo de IA, 5,8 vezes. Mais de 94 milhões de pessoas compraram em lojas da plataforma.",
+    "porQue": "A IA já virou canal de vendas que cresce mais rápido que os outros — vale preparar catálogos e páginas de produto de clientes para serem lidos por assistentes de IA.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Shopify (comunicado à SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001594805/000159480526000075/a2026bfcmpressrelease.htm",
+    "dataPublicacao": "2026-12-01",
+    "fonte2": "CX Today",
+    "url2": "https://cxtoday.com/in-brief/shopify-merchants-do-18-1bn-over-black-friday-and-cyber-monday-with-ai-orders-up-6-6x"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Pangram, detector de conteúdo feito por IA, capta US$ 50 milhões",
+    "resumo": "A Pangram, que identifica textos, imagens e vídeos gerados por IA, recebeu US$ 50 milhões numa rodada Série A liderada pela Andreessen Horowitz (a16z). O detector de texto diz separar o que foi todo escrito por IA do que foi só revisado com IA. Clientes incluem empresas, universidades, moderadores de conteúdo e veículos de mídia.",
+    "porQue": "Clientes e plataformas vão checar cada vez mais se o conteúdo é 'feito por IA' — textos e criativos da agência precisam ter toque humano real.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Pangram (blog oficial)",
+    "url": "https://www.pangram.com/blog/series-a",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "PYMNTS",
+    "url2": "https://www.pymnts.com/news/investment-tracker/2026/pangram-raises-50-million-to-spot-ai-generated-text-images-and-video/"
+   },
+   {
+    "secao": "SaaS",
+    "destaque": false,
+    "titulo": "Baseten, nuvem para rodar IA, capta US$ 3 bilhões",
+    "resumo": "A Baseten, plataforma que empresas usam para rodar modelos de IA (a chamada 'inferência'), levantou US$ 3 bilhões em duas parcelas, que avaliam a empresa em US$ 26 bilhões e US$ 30 bilhões. A rodada foi liderada por Sands Capital e Altimeter, com participação da Nvidia. O dinheiro vai para comprar mais infraestrutura e ampliar os recursos para agentes.",
+    "porQue": "Mostra para onde vai o dinheiro em IA: rodar modelos com custo menor — o que tende a baratear as ferramentas de IA que você usa no dia a dia.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "SiliconANGLE",
+    "url": "https://siliconangle.com/2026/12/03/ai-cloud-provider-baseten-raises-3b-more-in-funding/",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "Bloomberg Law",
+    "url2": "https://news.bloomberglaw.com/private-equity/nvidia-backed-baseten-raises-3-billion-to-help-firms-run-ai"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": true,
+    "titulo": "Cognition, do agente Devin, capta US$ 3 bi e passa a valer US$ 78 bi",
+    "resumo": "A Cognition, dona do Devin (um agente de IA que programa sozinho: cria funções, corrige bugs e traduz código antigo), levantou mais de US$ 3 bilhões e foi avaliada em US$ 78 bilhões — é a terceira rodada dela em 2026. A receita anualizada passou de US$ 1,4 bilhão. Lideraram a rodada Founders Fund, General Catalyst, Lightspeed, Khosla Ventures e Avenir.",
+    "porQue": "A disputa entre agentes de programação está esquentando, o que tende a trazer ferramentas melhores e mais baratas para criar sites e apps com IA.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "SiliconANGLE",
+    "url": "https://siliconangle.com/2026/12/03/cognition-raises-3b-in-funding-for-its-devin-vibe-coding-platform/",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "The Next Web",
+    "url2": "https://thenextweb.com/news/cognition-3b-round-78b-valuation-devin"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": false,
+    "titulo": "Lovable ganha limite mensal de créditos e aviso antes de acabar o saldo",
+    "resumo": "A Lovable agora permite definir um teto mensal de créditos para cada automação: ao atingir o limite, as execuções param até o mês seguinte. Nos planos Pro e Business, o modo de construção pode pausar antes de os créditos acabarem e perguntar se você quer continuar ou finalizar. Também chegaram prévia de arquivos do Notion, Figma, Miro e Office nos chats e conector de pagamentos Kustom (ex-Klarna Checkout).",
+    "porQue": "Ajuda a controlar o custo de projetos de clientes feitos na Lovable, evitando surpresa na fatura de créditos.",
+    "selo": "CONFIRMADA (fonte oficial)",
+    "fonte": "Lovable (changelog oficial)",
+    "url": "https://docs.lovable.dev/changelog",
+    "dataPublicacao": "2026-12-02"
+   },
+   {
+    "secao": "Vibecoding",
+    "destaque": false,
+    "titulo": "Isomorph capta US$ 3,5 mi para dar segurança a apps feitos por funcionários com IA",
+    "resumo": "A Isomorph, startup de São Francisco e Bengaluru, levantou US$ 3,5 milhões numa rodada semente liderada pela RTP Global. A plataforma deixa empresas rodarem, dentro da própria nuvem, apps e agentes criados por funcionários com vibe coding, com regras de acesso e segurança definidas pela TI.",
+    "porQue": "Indica que apps criados com IA estão entrando nas empresas — e que segurança e governança viram o próximo serviço a oferecer junto.",
+    "selo": "CONFIRMADA (2+ fontes)",
+    "fonte": "Tech Funding News",
+    "url": "https://techfundingnews.com/isomorph-raises-3-5m-employee-built-ai-apps/",
+    "dataPublicacao": "2026-12-03",
+    "fonte2": "Wisevoter",
+    "url2": "https://wisevoter.com/world/2026/12/04/isomorph-raises-3-5m-seed-employee-built-apps"
+   }
+  ],
+  "descartadas": [
+   {
+    "secao": "Vibecoding",
+    "titulo": "Emergent lança agente que cria e gerencia campanhas no Google Ads",
+    "motivo": "Só uma fonte independente (TechCrunch); as demais apenas repetem a matéria e não achei anúncio oficial da empresa."
+   },
+   {
+    "secao": "Claude",
+    "titulo": "Ações da Anthropic sobem 8% e fecham acima do preço do IPO",
+    "motivo": "Tema já publicado na edição de 30/11 e a matéria da CNBC não abriu para conferir os números."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Google lança Gemini 4 Live Translate para o Meet",
+    "motivo": "Faz parte do lançamento do Gemini 4 Live, já publicado na edição de ontem."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Replit adota o Gemini 4 Neon como modelo padrão interno",
+    "motivo": "A fonte não explica o que é o modelo, nem data ou disponibilidade; baseada em post no X."
+   },
+   {
+    "secao": "SaaS",
+    "titulo": "CrowdStrike vai comprar a Zscaler por US$ 43,9 bilhões",
+    "motivo": "Anúncio de 23/11, fora da janela desta edição."
+   },
+   {
+    "secao": "IA",
+    "titulo": "Falha 'zero-click' no Microsoft 365 Copilot permitia roubo de dados",
+    "motivo": "Não consegui abrir a fonte para conferir data e se a falha já foi corrigida."
+   }
+  ]
+ },
+ {
   "data": "2026-12-03",
   "geradoEm": "2026-12-03T06:15:00-03:00",
   "manchete": "Claude passa a rodar dentro do data center das empresas, e ChatGPT libera o agente Dots no plano Plus",
